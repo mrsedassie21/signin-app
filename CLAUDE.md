@@ -40,6 +40,19 @@ TanStack Query is wired into the router in `src/router.tsx`, and `queryClient` i
 - Update the cache with keys from `keys.ts`, never with a hand-written array.
 - `useSuspenseQuery` runs on the server during SSR. `useQuery` runs only in the browser.
 
+## Forms
+
+Build every form with TanStack Form and the shadcn `Field` components. There is no shadcn `Form` component on Base UI.
+
+- Create the form with `useForm` from `@tanstack/react-form`.
+- Validate with a zod schema passed to `validators`, for example `validators: { onSubmit: schema }`.
+- Wrap each input in `form.Field`, and lay it out with `Field`, `FieldLabel` and `FieldError` from `src/components/ui/field.tsx`.
+- Wire the input with `field.state.value`, `field.handleBlur` and `field.handleChange`.
+- A field is invalid when `field.state.meta.isTouched && !field.state.meta.isValid`. Then set `data-invalid` on `Field`, set `aria-invalid` on the input, and show `<FieldError errors={field.state.meta.errors} />`.
+- Do not read values with `FormData` or track field errors with `useState`.
+- The server function still validates the same input. Client validation does not replace it.
+- Guide: https://ui.shadcn.com/docs/forms/tanstack-form
+
 ## Rules
 
 - After making changes, run `bun run lint` and fix all errors.
