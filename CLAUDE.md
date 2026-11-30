@@ -46,3 +46,4 @@ TanStack Query is wired into the router in `src/router.tsx`, and `queryClient` i
 - Use Bun for installs and scripts, not npm or pnpm.
 - Components in `src/components/ui/` are shadcn on Base UI. Add new ones with `bunx --bun shadcn@latest add <name>`.
 - Do not edit `src/routeTree.gen.ts`. It is generated.
+- For any table of data, use `DataTable` from `src/components/data-table/data-table.tsx`. Do not build a table by hand with the plain `Table` component. Define columns with `createColumnHelper<DataTableFeatures, Row>()`, and add new table features in `data-table-features.ts`.
