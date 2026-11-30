@@ -11,6 +11,35 @@ TanStack Start app with email and password sign-in. It runs on Bun only, because
 - `bun run format` formats with Prettier
 - `bun run check` checks formatting without writing
 
+## Structure
+
+```
+src/
+├── routes/          pages, file-based
+├── components/      shared components, with shadcn in ui/
+├── features/        one folder per feature
+├── hooks/           shared hooks
+├── lib/             shared helpers
+└── server/          server functions, session and database
+```
+
+- Put feature code in `src/features/<name>/`, split into `api`, `components`, `hooks`, `lib` and `types`. Create only the folders the feature needs.
+- Keep code used by more than one feature in `src/components`, `src/hooks` or `src/lib`.
+- Put tests next to the code they test.
+
+## Data fetching
+
+TanStack Query is wired into the router in `src/router.tsx`, and `queryClient` is in the router context.
+
+- Put query code in `src/features/<name>/api/`:
+  - `keys.ts` holds every cache key for the feature
+  - `queries.ts` holds reads, built with `queryOptions`
+  - `mutations.ts` holds writes, as `useMutation` hooks
+- Do not write a query inline in a component. Call `useQuery(userQueries.me())` or `useSuspenseQuery(...)` with options from `queries.ts`.
+- Query functions call server functions from `src/server/`.
+- Update the cache with keys from `keys.ts`, never with a hand-written array.
+- `useSuspenseQuery` runs on the server during SSR. `useQuery` runs only in the browser.
+
 ## Rules
 
 - After making changes, run `bun run lint` and fix all errors.
