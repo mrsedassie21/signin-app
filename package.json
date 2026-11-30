@@ -6,10 +6,10 @@
     "#/*": "./src/*"
   },
   "scripts": {
-    "dev": "vite dev --port 3000",
-    "generate-routes": "vite build",
-    "build": "vite build",
-    "preview": "vite preview",
+    "dev": "bun --bun vite dev --port 3000",
+    "generate-routes": "bun --bun vite build",
+    "build": "bun --bun vite build",
+    "preview": "bun --bun vite preview",
     "lint": "oxlint && eslint",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx}\"",
