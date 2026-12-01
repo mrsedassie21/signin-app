@@ -1,11 +1,7 @@
 import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
-import {
-  createUser,
-  findUserByEmail,
-  findUserById,
-  toPublicUser,
-} from './db'
+import { createUser, findUserByEmail, toPublicUser } from './db'
+import { authMiddleware, currentUser } from './middleware'
 import { getAppSession, SESSION_TTL_SECONDS } from './session'
 
 const signInSchema = z.object({
@@ -36,23 +32,6 @@ function validateWith<T>(schema: z.ZodType<T>) {
 
 let dummyHash: Promise<string> | undefined
 
-async function currentUser() {
-  const session = await getAppSession()
-
-  if (!session.userId) {
-    return { session, user: null }
-  }
-
-  const row = findUserById(session.userId)
-
-  if (!row) {
-    session.destroy()
-    return { session, user: null }
-  }
-
-  return { session, user: toPublicUser(row) }
-}
-
 async function startSession(userId: number) {
   const session = await getAppSession()
   session.userId = userId
@@ -64,21 +43,13 @@ export const getCurrentUserFn = createServerFn({ method: 'GET' }).handler(
   async () => (await currentUser()).user,
 )
 
-export const getSessionDetailsFn = createServerFn({ method: 'GET' }).handler(
-  async () => {
-    const { session, user } = await currentUser()
-
-    if (!user) {
-      throw new Error('Unauthorized')
-    }
-
-    return {
-      user,
-      signedInAt: session.signedInAt ?? null,
-      ttlSeconds: SESSION_TTL_SECONDS,
-    }
-  },
-)
+export const getSessionDetailsFn = createServerFn({ method: 'GET' })
+  .middleware([authMiddleware])
+  .handler(({ context }) => ({
+    user: context.user,
+    signedInAt: context.signedInAt,
+    ttlSeconds: SESSION_TTL_SECONDS,
+  }))
 
 export const signInFn = createServerFn({ method: 'POST' })
   .validator(validateWith(signInSchema))
