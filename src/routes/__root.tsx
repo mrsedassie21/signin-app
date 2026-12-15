@@ -5,6 +5,7 @@ import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { Toaster } from "#/components/ui/toast";
 import { themeScript } from "#/lib/theme";
+import { toastStyleScript } from "#/lib/toast-style";
 import { getCurrentUserFn } from "#/server/auth";
 
 import appCss from "../styles.css?url";
@@ -31,6 +32,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 		<html lang="en" suppressHydrationWarning>
 			<head>
 				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
+				<script dangerouslySetInnerHTML={{ __html: toastStyleScript }} />
 				<HeadContent />
 			</head>
 			<body className="min-h-screen bg-background font-sans text-foreground antialiased">
