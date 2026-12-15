@@ -29,8 +29,10 @@ export const Route = createFileRoute("/_authed/broadband/orders/$orderId/activat
 
 function ActivatePage() {
 	const { orderId } = Route.useParams();
-	const { data } = useSuspenseQuery(broadbandQueries.order(Number(orderId)));
-	const order = data!;
+	const { data: order } = useSuspenseQuery(broadbandQueries.order(Number(orderId)));
+
+	// The loader already checked, but the order can be gone by the next refetch.
+	if (!order) throw notFound();
 
 	return (
 		<div className="grid gap-6">
