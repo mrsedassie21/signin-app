@@ -469,10 +469,8 @@ export function OrderForm({ customer }: { customer: Customer }) {
 									listeners={{
 										onChange: ({ value }) => {
 											const options = catalog.ipServices.filter((ip) => ip.ipType === value);
-											form.setFieldValue(
-												"ipServiceId",
-												options.length === 1 ? String(options[0].id) : "",
-											);
+											const only = options.length === 1 ? options[0] : undefined;
+											form.setFieldValue("ipServiceId", only ? String(only.id) : "");
 										},
 									}}
 								>
@@ -535,8 +533,9 @@ export function OrderForm({ customer }: { customer: Customer }) {
 									name="voiceEnabled"
 									listeners={{
 										onChange: ({ value }) => {
-											if (value && voicePlanTypes.length === 1) {
-												selectVoicePlan(voicePlanTypes[0]);
+											const [onlyType] = voicePlanTypes;
+											if (value && onlyType !== undefined && voicePlanTypes.length === 1) {
+												selectVoicePlan(onlyType);
 											}
 											if (!value) {
 												form.setFieldValue("voicePlanType", "");

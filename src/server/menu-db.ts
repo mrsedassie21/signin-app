@@ -258,9 +258,12 @@ export function moveMenuItem(id: number, direction: "up" | "down") {
 
 		const from = siblings.indexOf(id);
 		const to = direction === "up" ? from - 1 : from + 1;
-		if (to < 0 || to >= siblings.length) return false;
+		const moved = siblings[from];
+		const swapped = siblings[to];
+		if (moved === undefined || swapped === undefined) return false;
 
-		[siblings[from], siblings[to]] = [siblings[to], siblings[from]];
+		siblings[from] = swapped;
+		siblings[to] = moved;
 
 		const setSort = db.query("UPDATE module SET sort = ? WHERE moduleid = ?");
 		siblings.forEach((siblingId, index) => setSort.run((index + 1) * 10, siblingId));

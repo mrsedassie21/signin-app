@@ -21,7 +21,8 @@ export function useAppPages() {
 	return {
 		pages: paths.filter((path) => !path.includes("$") && !HIDDEN.has(path)),
 		exists: (url: string) => {
-			const path = url.split(/[?#]/)[0].replace(/(.)\/$/, "$1");
+			const [bare = ""] = url.split(/[?#]/);
+			const path = bare.replace(/(.)\/$/, "$1");
 			return patterns.some((pattern) => pattern.test(path));
 		},
 	};
