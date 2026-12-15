@@ -120,7 +120,7 @@ function SidebarLayout({ nodes, user, defaultOpen }: LayoutProps & { defaultOpen
 function PageScroll({ children }: { children: ReactNode }) {
 	return (
 		<ScrollArea id={PAGE_SCROLL_ID} className="min-h-0 flex-1">
-			<div className="relative min-h-full bg-muted/40">{children}</div>
+			<div className="relative flex-1 bg-muted/40">{children}</div>
 		</ScrollArea>
 	);
 }
