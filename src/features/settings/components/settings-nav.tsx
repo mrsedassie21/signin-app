@@ -6,7 +6,7 @@ const SECTIONS = [
 
 export function SettingsNav() {
 	return (
-		<nav aria-label="Settings" className="hidden h-fit gap-1 lg:sticky lg:top-32 lg:grid">
+		<nav aria-label="Settings" className="hidden h-fit gap-1 lg:sticky lg:top-8 lg:grid">
 			{SECTIONS.map((section) => (
 				<a
 					key={section.id}

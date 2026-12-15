@@ -446,7 +446,7 @@ export function CustomerForm({ prefill }: { prefill: CustomerPrefill }) {
 				</Card>
 			</div>
 
-			<div className="grid gap-6 lg:sticky lg:top-32">
+			<div className="grid gap-6 lg:sticky lg:top-8">
 				<Card>
 					<CardHeader>
 						<CardTitle>ID photo</CardTitle>

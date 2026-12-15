@@ -1,9 +1,11 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, Outlet, createFileRoute, redirect } from "@tanstack/react-router";
+import type { ReactNode } from "react";
 
 import smartIcon from "#/assets/smart-icon.png";
 import { CommandMenu } from "#/components/command-menu";
 import { ThemeToggle } from "#/components/theme-toggle";
+import { ScrollArea } from "#/components/ui/scroll-area";
 import {
 	SidebarInset,
 	SidebarMenu,
@@ -20,7 +22,7 @@ import { MobileMenu } from "#/features/menu/components/mobile-menu";
 import { buildTree, navigableTree } from "#/features/menu/lib/tree";
 import type { MenuNode } from "#/features/menu/types";
 import { useMenuLayout } from "#/hooks/use-menu-layout";
-import { readLayoutPrefs } from "#/lib/menu-layout";
+import { PAGE_SCROLL_ID, readLayoutPrefs } from "#/lib/menu-layout";
 import type { User } from "#/server/db";
 
 export const Route = createFileRoute("/_authed")({
@@ -52,8 +54,8 @@ function AuthedLayout() {
 
 function TopLayout({ nodes, user }: LayoutProps) {
 	return (
-		<div className="min-h-screen bg-muted/40">
-			<header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur print:hidden">
+		<div className="flex h-svh flex-col print:h-auto">
+			<header className="shrink-0 border-b print:hidden">
 				<div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4 sm:px-6">
 					<div className="lg:hidden">
 						<MobileMenu nodes={nodes} />
@@ -78,9 +80,11 @@ function TopLayout({ nodes, user }: LayoutProps) {
 					</div>
 				</nav>
 			</header>
-			<main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-				<Outlet />
-			</main>
+			<PageScroll>
+				<main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+					<Outlet />
+				</main>
+			</PageScroll>
 		</div>
 	);
 }
@@ -94,20 +98,30 @@ function SidebarLayout({ nodes, user, defaultOpen }: LayoutProps & { defaultOpen
 				footer={<SidebarUserMenu name={user.name} email={user.email} />}
 			/>
 			<SidebarInset>
-				<header className="sticky top-0 z-40 flex h-14 shrink-0 items-center gap-3 border-b bg-background/95 px-4 backdrop-blur print:hidden">
-					<SidebarTrigger />
-					<div className="flex flex-1 justify-center">
-						<CommandMenu nodes={nodes} />
-					</div>
-					<ThemeToggle />
-				</header>
-				<div className="flex-1 bg-muted/40">
-					<div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-						<Outlet />
-					</div>
+				<div className="flex h-svh flex-col print:h-auto">
+					<header className="flex h-14 shrink-0 items-center gap-3 border-b px-4 print:hidden">
+						<SidebarTrigger />
+						<div className="flex flex-1 justify-center">
+							<CommandMenu nodes={nodes} />
+						</div>
+						<ThemeToggle />
+					</header>
+					<PageScroll>
+						<div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+							<Outlet />
+						</div>
+					</PageScroll>
 				</div>
 			</SidebarInset>
 		</SidebarProvider>
+	);
+}
+
+function PageScroll({ children }: { children: ReactNode }) {
+	return (
+		<ScrollArea id={PAGE_SCROLL_ID} className="min-h-0 flex-1">
+			<div className="min-h-full bg-muted/40">{children}</div>
+		</ScrollArea>
 	);
 }
 

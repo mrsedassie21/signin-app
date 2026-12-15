@@ -36,7 +36,7 @@ export function AppearanceCard() {
 	}
 
 	return (
-		<section id="appearance" className="scroll-mt-32">
+		<section id="appearance" className="scroll-mt-8">
 			<Card>
 				<CardHeader>
 					<CardTitle>Appearance</CardTitle>

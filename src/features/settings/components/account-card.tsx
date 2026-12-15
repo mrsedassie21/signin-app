@@ -11,7 +11,7 @@ export function AccountCard({ user }: { user: User }) {
 	];
 
 	return (
-		<section id="account" className="scroll-mt-32">
+		<section id="account" className="scroll-mt-8">
 			<Card>
 				<CardHeader>
 					<CardTitle>Account</CardTitle>

@@ -5,6 +5,8 @@ export const MENU_LAYOUTS = ["top", "left"] as const;
 
 export type MenuLayout = (typeof MENU_LAYOUTS)[number];
 
+export const PAGE_SCROLL_ID = "page-scroll";
+
 const LAYOUT_COOKIE = "menu_layout";
 const SIDEBAR_COOKIE = "sidebar_state";
 const CHANGE_EVENT = "menu-layout-change";

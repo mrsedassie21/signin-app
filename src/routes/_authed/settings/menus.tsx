@@ -160,7 +160,7 @@ function MenuManagerPage() {
 					</CardContent>
 				</Card>
 
-				<div className="lg:sticky lg:top-32 lg:col-span-2">
+				<div className="lg:sticky lg:top-8 lg:col-span-2">
 					{selection ? (
 						<MenuItemEditor
 							key={JSON.stringify(selection)}

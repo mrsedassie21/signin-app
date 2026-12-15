@@ -75,7 +75,7 @@ export function SessionsCard() {
 	}
 
 	return (
-		<section id="sessions" className="scroll-mt-32">
+		<section id="sessions" className="scroll-mt-8">
 			<Card>
 				<CardHeader>
 					<CardTitle>Browser sessions</CardTitle>
