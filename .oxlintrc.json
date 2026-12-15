@@ -17,6 +17,7 @@
 	"ignorePatterns": [
 		"node_modules",
 		"dist",
+		"release",
 		".output",
 		".tanstack",
 		"src/routeTree.gen.ts"

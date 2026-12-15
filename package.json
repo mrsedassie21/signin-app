@@ -12,6 +12,9 @@
     "preview": "bun --bun vite preview",
     "lint": "oxlint && eslint",
     "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "release:local": "goreleaser build --snapshot --clean --single-target",
+    "release:docker": "HOST_UID=$(id -u) HOST_GID=$(id -g) DOCKER_GID=$(stat -c %g /var/run/docker.sock) docker compose --profile release run --rm --build release",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx}\"",
     "check": "prettier --check \"**/*.{ts,tsx,js,jsx}\""
   },

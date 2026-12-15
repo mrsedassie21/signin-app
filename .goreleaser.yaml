@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://goreleaser.com/static/schema.json
+
+version: 2
+
+project_name: signin-app
+
+# Vite already builds into dist, so GoReleaser gets its own folder.
+dist: release
+
+before:
+  hooks:
+    - bun install --frozen-lockfile
+    - bun run lint
+    - bun run typecheck
+    - bun test
+    - bun run build
+
+builds:
+  - id: signin-app
+    builder: bun
+    main: standalone/main.ts
+    binary: signin-app
+    flags:
+      - --compile
+      - --asset=dist/client
+    targets:
+      - linux-x64-modern
+      - linux-arm64
+      - darwin-arm64
+      - windows-x64-modern
+
+archives:
+  - id: packed
+    formats: [tar.gz]
+    name_template: >-
+      {{ .ProjectName }}_
+      {{- title .Os }}_
+      {{- if eq .Arch "amd64" }}x86_64
+      {{- else }}{{ .Arch }}{{ end }}
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files:
+      - README.md
+      - .env.example
+  # The bare executable too, for people who only want the one file.
+  - id: bare
+    formats: [binary]
+    name_template: >-
+      {{ .ProjectName }}_
+      {{- title .Os }}_
+      {{- if eq .Arch "amd64" }}x86_64
+      {{- else }}{{ .Arch }}{{ end }}
+      {{- if eq .Os "linux" }}.bin{{ end }}
+
+dockers_v2:
+  - images:
+      - ghcr.io/mrsedassie21/signin-app
+    tags:
+      - "{{ .Version }}"
+      - latest
+    dockerfile: Dockerfile
+    # Only the release stage, which copies in the executables built above.
+    flags:
+      - --target=release
+    platforms:
+      - linux/amd64
+      - linux/arm64
+    labels:
+      org.opencontainers.image.title: "{{ .ProjectName }}"
+      org.opencontainers.image.version: "{{ .Version }}"
+      org.opencontainers.image.revision: "{{ .FullCommit }}"
+      org.opencontainers.image.source: "{{ .GitURL }}"
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  sort: asc
+
+release:
+  header: |
+    ![Smart WebTool](https://raw.githubusercontent.com/mrsedassie21/signin-app/main/assets/banner.png)
+
+    ## Smart WebTool {{ .Tag }}
+
+  footer: >-
+
+    ---
+
+    <img src="https://github.com/DrianeDiojanPerez.png?size=48" width="20" height="20" align="absmiddle" alt=""> Made by [Driane Perez](https://github.com/DrianeDiojanPerez).
