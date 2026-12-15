@@ -2,7 +2,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, Outlet, createFileRoute, redirect } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
-import smartIcon from "#/assets/smart-icon.png";
+import { BrandMark, BrandName } from "#/components/brand";
 import { CommandMenu } from "#/components/command-menu";
 import { ThemeToggle } from "#/components/theme-toggle";
 import { ScrollArea } from "#/components/ui/scroll-area";
@@ -60,10 +60,10 @@ function TopLayout({ nodes, user }: LayoutProps) {
 					<div className="lg:hidden">
 						<MobileMenu nodes={nodes} />
 					</div>
-					<Link to="/dashboard" className="flex shrink-0 items-center gap-2 font-semibold">
-						<img src={smartIcon} alt="Smart" className="size-7 rounded-lg" />
+					<Link to="/dashboard" className="flex shrink-0 items-center gap-2">
+						<BrandMark />
 						<span className="hidden sm:inline">
-							Smart <span className="text-muted-foreground">WebTool</span>
+							<BrandName />
 						</span>
 					</Link>
 					<div className="flex flex-1 justify-center">
@@ -130,10 +130,8 @@ function SidebarBrand() {
 		<SidebarMenu>
 			<SidebarMenuItem>
 				<SidebarMenuButton size="lg" render={<Link to="/dashboard" />}>
-					<img src={smartIcon} alt="Smart" className="size-8 rounded-lg" />
-					<span className="font-semibold">
-						Smart <span className="text-muted-foreground">WebTool</span>
-					</span>
+					<BrandMark />
+					<BrandName />
 				</SidebarMenuButton>
 			</SidebarMenuItem>
 		</SidebarMenu>

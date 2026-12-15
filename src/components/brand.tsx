@@ -1,11 +1,7 @@
-import { Zap } from "lucide-react";
+import smartIcon from "#/assets/smart-icon.png";
 
 export function BrandMark() {
-	return (
-		<span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-			<Zap className="size-4" />
-		</span>
-	);
+	return <img src={smartIcon} alt="Smart" className="size-7 shrink-0 rounded-lg" />;
 }
 
 export function BrandName() {
