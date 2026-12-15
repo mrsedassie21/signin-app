@@ -23,7 +23,7 @@ export function getAppSession() {
       password: env.SESSION_SECRET,
       ttl: SESSION_TTL_SECONDS,
       cookieOptions: {
-        secure: env.NODE_ENV === 'production',
+        secure: env.APP_ENV === 'production',
         sameSite: 'lax',
         httpOnly: true,
         path: '/',
