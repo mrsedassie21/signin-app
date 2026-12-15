@@ -59,7 +59,7 @@ Build every form with TanStack Form and the shadcn `Field` components. There is 
 
 ## Rules
 
-- After making changes, run `bun run lint` and fix all errors.
+- After making changes, run `bun run lint` and fix all errors and all warnings. A warning fails lint the same as an error. Never leave one, lower a rule to `warn`, or switch a rule off to get past it.
 - Use Bun for installs and scripts, not npm or pnpm.
 - Do not use the `any` type. Lint fails on it. Use `unknown` or a real type.
 - Reading `list[0]` or `map[key]` gives `T | undefined`. Handle the missing case.
