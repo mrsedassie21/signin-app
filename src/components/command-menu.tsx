@@ -81,7 +81,7 @@ export function CommandMenu({ nodes }: { nodes: Array<MenuNode> }) {
 
 	return (
 		<>
-			<Button
+			{/* <Button
 				variant="outline"
 				onClick={() => setOpen(true)}
 				className="w-full max-w-sm justify-between"
@@ -96,7 +96,7 @@ export function CommandMenu({ nodes }: { nodes: Array<MenuNode> }) {
 					<Kbd>Ctrl</Kbd>
 					<Kbd>K</Kbd>
 				</KbdGroup>
-			</Button>
+			</Button> */}
 
 			<CommandDialog
 				open={open}
