@@ -81,7 +81,7 @@ function UserMenuItems({ name, email, side }: Props & { side: "bottom" | "right"
 				<Settings />
 				Settings
 			</DropdownMenuItem>
-			<DropdownMenuItem onClick={handleSignOut} disabled={pending}>
+			<DropdownMenuItem onClick={() => void handleSignOut()} disabled={pending}>
 				<LogOut />
 				Sign out
 			</DropdownMenuItem>
