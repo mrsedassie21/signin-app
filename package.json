@@ -10,7 +10,7 @@
     "generate-routes": "bun --bun vite build",
     "build": "bun --bun vite build",
     "preview": "bun --bun vite preview",
-    "lint": "oxlint && eslint",
+    "lint": "oxlint --deny-warnings && eslint --max-warnings 0",
     "typecheck": "tsc --noEmit",
     "test": "bun test",
     "release:local": "goreleaser build --snapshot --clean --single-target",

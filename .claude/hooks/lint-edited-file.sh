@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lints the file Claude just edited and hands any errors back to it.
+# Lints the file Claude just edited and hands any errors or warnings back to it.
 
 file=$(jq -r '.tool_input.file_path // empty')
 root=${CLAUDE_PROJECT_DIR:-$(pwd)}
@@ -13,9 +13,9 @@ esac
 [ -f "$file" ] || exit 0
 cd "$root" || exit 0
 
-oxlint_out=$(bunx oxlint "$file" 2>&1)
+oxlint_out=$(bunx oxlint --deny-warnings "$file" 2>&1)
 oxlint_status=$?
-eslint_out=$(bunx eslint "$file" 2>&1)
+eslint_out=$(bunx eslint --max-warnings 0 "$file" 2>&1)
 eslint_status=$?
 
 if [ "$oxlint_status" -eq 0 ] && [ "$eslint_status" -eq 0 ]; then
