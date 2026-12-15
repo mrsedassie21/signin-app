@@ -45,7 +45,7 @@ function BroadbandOrdersPage() {
 
 			<Tabs
 				value={status}
-				onValueChange={(value) => navigate({ search: { status: value as OrderStatus } })}
+				onValueChange={(value) => void navigate({ search: { status: value as OrderStatus } })}
 			>
 				<TabsList>
 					{TABS.map((tab) => {
