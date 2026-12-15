@@ -332,6 +332,9 @@
 }
 
 @theme inline {
+  --color-toast-success: var(--toast-success-bg);
+  --color-toast-success-border: var(--toast-success-border);
+  --color-toast-success-foreground: var(--toast-success-text);
   --font-sans: 'Inter Variable', sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);

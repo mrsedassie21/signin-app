@@ -1,3 +1,4 @@
+import { CircleCheck } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
@@ -11,6 +12,7 @@ import {
 import { RadioGroup, RadioGroupItem } from "#/components/ui/radio-group";
 import type { MenuLayout } from "#/lib/menu-layout";
 import type { Theme } from "#/lib/theme";
+import type { ToastStyle } from "#/lib/toast-style";
 
 export type Choice<T extends string> = {
 	value: T;
@@ -112,6 +114,26 @@ export function LayoutPreview({ layout }: { layout: MenuLayout }) {
 			<div className="grid flex-1 content-start gap-1.5 rounded-sm bg-muted/60 p-1.5">
 				<div className="h-1.5 w-1/2 rounded-full bg-muted-foreground/25" />
 				<div className="h-1.5 w-3/4 rounded-full bg-muted-foreground/25" />
+			</div>
+		</div>
+	);
+}
+
+export function ToastPreview({ variant }: { variant: ToastStyle }) {
+	return (
+		<div className="flex h-16 items-center rounded-lg border bg-background p-2">
+			<div
+				className={
+					variant === "rich"
+						? "flex flex-1 items-center gap-2 rounded-md border border-toast-success-border bg-toast-success p-2 text-toast-success-foreground"
+						: "flex flex-1 items-center gap-2 rounded-md border bg-popover p-2 text-popover-foreground"
+				}
+			>
+				<CircleCheck className="size-3.5 shrink-0" />
+				<div className="grid flex-1 gap-1">
+					<div className="h-1.5 w-1/2 rounded-full bg-current opacity-70" />
+					<div className="h-1.5 w-3/4 rounded-full bg-current opacity-40" />
+				</div>
 			</div>
 		</div>
 	);
