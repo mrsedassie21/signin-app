@@ -1,0 +1,108 @@
+import { BellRing } from "lucide-react";
+
+import { Button } from "#/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#/components/ui/card";
+import { Field, FieldDescription, FieldGroup, FieldTitle } from "#/components/ui/field";
+import { toast } from "#/components/ui/toast";
+import { ToggleGroup, ToggleGroupItem } from "#/components/ui/toggle-group";
+import { useAccent, useTheme } from "#/hooks/use-theme";
+import { useToastStyle } from "#/hooks/use-toast-style";
+import { ACCENTS, THEMES } from "#/lib/theme";
+import type { Theme } from "#/lib/theme";
+import { TOAST_STYLES } from "#/lib/toast-style";
+import type { ToastStyle } from "#/lib/toast-style";
+
+const TOAST_LABELS: Record<ToastStyle, string> = { classic: "Classic", rich: "Rich colors" };
+
+export function AppearanceCard() {
+	const { theme, setTheme } = useTheme();
+	const { accent, setAccent } = useAccent();
+	const { toastStyle, setToastStyle } = useToastStyle();
+
+	function preview() {
+		toast.add({
+			type: "success",
+			title: "Changes saved",
+			description: `This is how a toast looks in the ${TOAST_LABELS[toastStyle].toLowerCase()} style.`,
+		});
+	}
+
+	return (
+		<section id="appearance" className="scroll-mt-32">
+			<Card>
+				<CardHeader>
+					<CardTitle>Appearance</CardTitle>
+					<CardDescription>
+						The accent the app picks up, whether it runs light or dark, and how toasts look. Kept in
+						this browser only.
+					</CardDescription>
+				</CardHeader>
+				<CardContent>
+					<FieldGroup>
+						<Field>
+							<FieldTitle>Accent</FieldTitle>
+							<div role="radiogroup" aria-label="Accent" className="flex flex-wrap gap-3">
+								{ACCENTS.map((name) => (
+									<label key={name} title={name} className="cursor-pointer capitalize">
+										<input
+											type="radio"
+											name="accent"
+											value={name}
+											checked={name === accent}
+											onChange={() => setAccent(name)}
+											className="peer sr-only"
+										/>
+										<span
+											data-theme={name}
+											className="block size-8 rounded-full bg-primary ring-2 ring-transparent ring-offset-2 ring-offset-card transition-all peer-checked:ring-primary peer-focus-visible:ring-ring hover:scale-105"
+										/>
+										<span className="sr-only">{name}</span>
+									</label>
+								))}
+							</div>
+						</Field>
+						<Field>
+							<FieldTitle>Mode</FieldTitle>
+							<ToggleGroup
+								aria-label="Mode"
+								variant="outline"
+								spacing={0}
+								value={[theme]}
+								onValueChange={([next]) => next && setTheme(next as Theme)}
+							>
+								{THEMES.map((mode) => (
+									<ToggleGroupItem key={mode} value={mode}>
+										<span className="capitalize">{mode}</span>
+									</ToggleGroupItem>
+								))}
+							</ToggleGroup>
+						</Field>
+						<Field>
+							<FieldTitle>Toasts</FieldTitle>
+							<div className="flex flex-wrap items-center gap-3">
+								<ToggleGroup
+									aria-label="Toast style"
+									variant="outline"
+									spacing={0}
+									value={[toastStyle]}
+									onValueChange={([next]) => next && setToastStyle(next as ToastStyle)}
+								>
+									{TOAST_STYLES.map((style) => (
+										<ToggleGroupItem key={style} value={style}>
+											{TOAST_LABELS[style]}
+										</ToggleGroupItem>
+									))}
+								</ToggleGroup>
+								<Button variant="outline" size="sm" onClick={preview}>
+									<BellRing />
+									Preview
+								</Button>
+							</div>
+							<FieldDescription>Pick a style, then press Preview to see it.</FieldDescription>
+						</Field>
+					</FieldGroup>
+				</CardContent>
+			</Card>
+		</section>
+	);
+}

@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, Outlet, createFileRoute, redirect, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { LogOut, Zap } from "lucide-react";
+import { LogOut, Settings, Zap } from "lucide-react";
 import { useState } from "react";
 
 import { CommandMenu } from "#/components/command-menu";
@@ -105,6 +105,10 @@ function UserMenu({ name, email }: { name: string; email: string }) {
 					</DropdownMenuLabel>
 				</DropdownMenuGroup>
 				<DropdownMenuSeparator />
+				<DropdownMenuItem render={<Link to="/settings" />}>
+					<Settings />
+					Settings
+				</DropdownMenuItem>
 				<DropdownMenuItem onClick={handleSignOut} disabled={pending}>
 					<LogOut />
 					Sign out
