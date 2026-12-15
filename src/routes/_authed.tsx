@@ -54,7 +54,7 @@ function AuthedLayout() {
 
 function TopLayout({ nodes, user }: LayoutProps) {
 	return (
-		<div className="flex h-svh flex-col print:h-auto">
+		<div className="flex h-svh flex-col overflow-hidden print:h-auto print:overflow-visible">
 			<header className="shrink-0 border-b print:hidden">
 				<div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4 sm:px-6">
 					<div className="lg:hidden">
@@ -98,7 +98,7 @@ function SidebarLayout({ nodes, user, defaultOpen }: LayoutProps & { defaultOpen
 				footer={<SidebarUserMenu name={user.name} email={user.email} />}
 			/>
 			<SidebarInset>
-				<div className="flex h-svh flex-col print:h-auto">
+				<div className="flex h-svh flex-col overflow-hidden print:h-auto print:overflow-visible">
 					<header className="flex h-14 shrink-0 items-center gap-3 border-b px-4 print:hidden">
 						<SidebarTrigger />
 						<div className="flex flex-1 justify-center">
@@ -120,7 +120,7 @@ function SidebarLayout({ nodes, user, defaultOpen }: LayoutProps & { defaultOpen
 function PageScroll({ children }: { children: ReactNode }) {
 	return (
 		<ScrollArea id={PAGE_SCROLL_ID} className="min-h-0 flex-1">
-			<div className="min-h-full bg-muted/40">{children}</div>
+			<div className="relative min-h-full bg-muted/40">{children}</div>
 		</ScrollArea>
 	);
 }
