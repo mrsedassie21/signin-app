@@ -1,6 +1,6 @@
 import type { z } from "zod";
 
-export function validateWith<TOutput>(schema: z.ZodType<TOutput, any>) {
+export function validateWith<TOutput>(schema: z.ZodType<TOutput>) {
 	return (data: unknown) => {
 		const result = schema.safeParse(data);
 
