@@ -5,6 +5,7 @@ import { cn } from "cn"
 import {
   DayPicker,
   getDefaultClassNames,
+  useDayPicker,
   type DayButton,
   type Locale,
 } from "react-day-picker"
@@ -134,45 +135,10 @@ function Calendar({
         ...classNames,
       }}
       components={{
-        Root: ({ className, rootRef, ...props }) => {
-          return (
-            <div
-              data-slot="calendar"
-              ref={rootRef}
-              className={cn(className)}
-              {...props}
-            />
-          )
-        },
-        Chevron: ({ className, orientation, ...props }) => {
-          if (orientation === "left") {
-            return (
-              <ChevronLeftIcon className={cn("size-4", className)} {...props} />
-            )
-          }
-
-          if (orientation === "right") {
-            return (
-              <ChevronRightIcon className={cn("size-4", className)} {...props} />
-            )
-          }
-
-          return (
-            <ChevronDownIcon className={cn("size-4", className)} {...props} />
-          )
-        },
-        DayButton: ({ ...props }) => (
-          <CalendarDayButton locale={locale} {...props} />
-        ),
-        WeekNumber: ({ children, ...props }) => {
-          return (
-            <td {...props}>
-              <div className="flex size-(--cell-size) items-center justify-center text-center">
-                {children}
-              </div>
-            </td>
-          )
-        },
+        Root: CalendarRoot,
+        Chevron: CalendarChevron,
+        DayButton: CalendarDayButton,
+        WeekNumber: CalendarWeekNumber,
         ...components,
       }}
       {...props}
@@ -180,16 +146,66 @@ function Calendar({
   )
 }
 
+type CalendarParts = NonNullable<
+  React.ComponentProps<typeof DayPicker>["components"]
+>
+
+const CalendarRoot: NonNullable<CalendarParts["Root"]> = ({
+  className,
+  rootRef,
+  ...props
+}) => {
+  return (
+    <div
+      data-slot="calendar"
+      ref={rootRef}
+      className={cn(className)}
+      {...props}
+    />
+  )
+}
+
+const CalendarChevron: NonNullable<CalendarParts["Chevron"]> = ({
+  className,
+  orientation,
+  ...props
+}) => {
+  if (orientation === "left") {
+    return <ChevronLeftIcon className={cn("size-4", className)} {...props} />
+  }
+
+  if (orientation === "right") {
+    return <ChevronRightIcon className={cn("size-4", className)} {...props} />
+  }
+
+  return <ChevronDownIcon className={cn("size-4", className)} {...props} />
+}
+
+const CalendarWeekNumber: NonNullable<CalendarParts["WeekNumber"]> = ({
+  children,
+  ...props
+}) => {
+  return (
+    <td {...props}>
+      <div className="flex size-(--cell-size) items-center justify-center text-center">
+        {children}
+      </div>
+    </td>
+  )
+}
+
 function CalendarDayButton({
   className,
   day,
   modifiers,
-  locale,
+  locale: localeProp,
   ...props
 }: React.ComponentProps<typeof DayButton> & {
   locale?: Partial<Locale> | undefined
 }) {
   const defaultClassNames = getDefaultClassNames()
+  const { dayPickerProps } = useDayPicker()
+  const locale = localeProp ?? dayPickerProps.locale
 
   const ref = React.useRef<HTMLButtonElement>(null)
   React.useEffect(() => {
