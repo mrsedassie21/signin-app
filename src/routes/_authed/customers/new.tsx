@@ -5,6 +5,7 @@ import { z } from "zod";
 import { Button } from "#/components/ui/button";
 import { customerQueries } from "#/features/customers/api/queries";
 import { CustomerForm } from "#/features/customers/components/customer-form";
+import { cached } from "#/lib/query";
 
 const prefill = z.string().trim().max(60).optional().catch(undefined);
 
@@ -15,7 +16,7 @@ export const Route = createFileRoute("/_authed/customers/new")({
 		lastName: prefill,
 		contact: prefill,
 	}),
-	loader: ({ context }) => context.queryClient.ensureQueryData(customerQueries.formOptions()),
+	loader: ({ context }) => context.queryClient.query(cached(customerQueries.formOptions())),
 	head: () => ({ meta: [{ title: "New customer" }] }),
 	component: NewCustomerPage,
 });

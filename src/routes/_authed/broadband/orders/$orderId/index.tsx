@@ -15,13 +15,14 @@ import { OrderProgress } from "#/features/broadband/components/order-progress";
 import { OrderStatusBadge } from "#/features/broadband/components/order-status-badge";
 import { formatDateTime, formatMoney, formatOrderNumber } from "#/features/broadband/lib/format";
 import type { OrderItem } from "#/features/broadband/types";
+import { cached } from "#/lib/query";
 
 export const Route = createFileRoute("/_authed/broadband/orders/$orderId/")({
 	loader: async ({ context, params }) => {
 		const orderId = Number(params.orderId);
 		if (!Number.isInteger(orderId) || orderId < 1) throw notFound();
 
-		const order = await context.queryClient.ensureQueryData(broadbandQueries.order(orderId));
+		const order = await context.queryClient.query(cached(broadbandQueries.order(orderId)));
 
 		if (!order) throw notFound();
 	},

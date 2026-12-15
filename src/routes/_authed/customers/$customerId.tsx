@@ -5,11 +5,12 @@ import { ChevronLeft } from "lucide-react";
 import { Button } from "#/components/ui/button";
 import { customerQueries } from "#/features/customers/api/queries";
 import { CustomerProfile } from "#/features/customers/components/customer-profile";
+import { cached } from "#/lib/query";
 
 export const Route = createFileRoute("/_authed/customers/$customerId")({
 	loader: async ({ context, params }) => {
-		const customer = await context.queryClient.ensureQueryData(
-			customerQueries.profile(params.customerId),
+		const customer = await context.queryClient.query(
+			cached(customerQueries.profile(params.customerId)),
 		);
 
 		if (!customer) throw notFound();

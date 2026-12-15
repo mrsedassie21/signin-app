@@ -22,9 +22,10 @@ import type { Selection } from "#/features/menu/components/menu-item-editor";
 import { MenuTree } from "#/features/menu/components/menu-tree";
 import { buildTree, filterTree, flattenTree, pathTo } from "#/features/menu/lib/tree";
 import { ROOT_ID } from "#/features/menu/types";
+import { cached } from "#/lib/query";
 
 export const Route = createFileRoute("/_authed/settings/menus")({
-	loader: ({ context }) => context.queryClient.ensureQueryData(menuQueries.items()),
+	loader: ({ context }) => context.queryClient.query(cached(menuQueries.items())),
 	head: () => ({ meta: [{ title: "Menu Manager" }] }),
 	component: MenuManagerPage,
 });

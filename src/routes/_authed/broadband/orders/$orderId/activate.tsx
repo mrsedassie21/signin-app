@@ -10,13 +10,14 @@ import { ActivateForm } from "#/features/broadband/components/activate-form";
 import { CustomerCard } from "#/features/broadband/components/customer-card";
 import { ORDER_STATUS_LABEL } from "#/features/broadband/components/order-status-badge";
 import { formatOrderNumber } from "#/features/broadband/lib/format";
+import { cached } from "#/lib/query";
 
 export const Route = createFileRoute("/_authed/broadband/orders/$orderId/activate")({
 	loader: async ({ context, params }) => {
 		const orderId = Number(params.orderId);
 		if (!Number.isInteger(orderId) || orderId < 1) throw notFound();
 
-		const order = await context.queryClient.ensureQueryData(broadbandQueries.order(orderId));
+		const order = await context.queryClient.query(cached(broadbandQueries.order(orderId)));
 
 		if (!order) throw notFound();
 	},

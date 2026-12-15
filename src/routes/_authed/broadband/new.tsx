@@ -17,19 +17,20 @@ import { broadbandQueries } from "#/features/broadband/api/queries";
 import { CustomerCard } from "#/features/broadband/components/customer-card";
 import { CustomerPicker } from "#/features/broadband/components/customer-picker";
 import { OrderForm } from "#/features/broadband/components/order-form";
+import { cached } from "#/lib/query";
 
 export const Route = createFileRoute("/_authed/broadband/new")({
 	validateSearch: z.object({ customerId: z.string().trim().min(1).optional() }),
 	loaderDeps: ({ search }) => ({ customerId: search.customerId }),
 	loader: async ({ context: { queryClient }, deps }) => {
 		if (!deps.customerId) {
-			await queryClient.ensureQueryData(broadbandQueries.customers());
+			await queryClient.query(cached(broadbandQueries.customers()));
 			return;
 		}
 
 		await Promise.all([
-			queryClient.ensureQueryData(broadbandQueries.customer(deps.customerId)),
-			queryClient.ensureQueryData(broadbandQueries.catalog()),
+			queryClient.query(cached(broadbandQueries.customer(deps.customerId))),
+			queryClient.query(cached(broadbandQueries.catalog())),
 		]);
 	},
 	head: () => ({ meta: [{ title: "New broadband order" }] }),

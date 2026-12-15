@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { noop, useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { UserPlus } from "lucide-react";
 import { useState } from "react";
@@ -13,6 +13,7 @@ import {
 	toSearchParams,
 } from "#/features/customers/lib/search-schema";
 import type { CustomerSearchParams } from "#/features/customers/lib/search-schema";
+import { cached } from "#/lib/query";
 
 export const Route = createFileRoute("/_authed/customers/")({
 	validateSearch: (search) => {
@@ -34,11 +35,11 @@ export const Route = createFileRoute("/_authed/customers/")({
 
 		// While typing, show the page at once and let the query fill in the results.
 		if (cause === "stay") {
-			void queryClient.prefetchQuery(options);
+			void queryClient.query(options).catch(noop);
 			return;
 		}
 
-		await queryClient.ensureQueryData(options);
+		await queryClient.query(cached(options));
 	},
 	head: () => ({ meta: [{ title: "Customers" }] }),
 	component: CustomersPage,

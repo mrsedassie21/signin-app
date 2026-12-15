@@ -24,6 +24,7 @@ import type { MenuNode } from "#/features/menu/types";
 import { useMenuLayout } from "#/hooks/use-menu-layout";
 import { PAGE_SCROLL_ID, readLayoutPrefs } from "#/lib/menu-layout";
 import type { User } from "#/server/db";
+import { cached } from "#/lib/query";
 
 export const Route = createFileRoute("/_authed")({
 	beforeLoad: ({ context, location }) => {
@@ -33,7 +34,7 @@ export const Route = createFileRoute("/_authed")({
 
 		return { user: context.user, ...readLayoutPrefs() };
 	},
-	loader: ({ context }) => context.queryClient.ensureQueryData(menuQueries.items()),
+	loader: ({ context }) => context.queryClient.query(cached(menuQueries.items())),
 	component: AuthedLayout,
 });
 

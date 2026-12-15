@@ -10,6 +10,7 @@ import { broadbandQueries } from "#/features/broadband/api/queries";
 import { ORDER_STATUS_LABEL } from "#/features/broadband/components/order-status-badge";
 import { OrdersTable } from "#/features/broadband/components/orders-table";
 import type { OrderStatus } from "#/features/broadband/types";
+import { cached } from "#/lib/query";
 
 const TABS: Array<OrderStatus> = ["pending", "paid", "completed", "cancelled"];
 
@@ -17,7 +18,7 @@ export const Route = createFileRoute("/_authed/broadband/")({
 	validateSearch: z.object({
 		status: z.enum(["pending", "paid", "completed", "cancelled"]).optional(),
 	}),
-	loader: ({ context }) => context.queryClient.ensureQueryData(broadbandQueries.orders()),
+	loader: ({ context }) => context.queryClient.query(cached(broadbandQueries.orders())),
 	head: () => ({ meta: [{ title: "Broadband orders" }] }),
 	component: BroadbandOrdersPage,
 });
