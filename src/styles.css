@@ -303,6 +303,16 @@
   --toast-error-text: hsl(358 100% 81%);
 }
 
+/* Primary is tuned as a button fill, so as text it is too pale on light
+   pages and too dark on dark ones. */
+:root {
+  --primary-text: color-mix(in oklch, var(--primary) 75%, black);
+}
+
+.dark {
+  --primary-text: color-mix(in oklch, var(--primary) 45%, white);
+}
+
 [data-slot="toast-pill-viewport"] {
   --pill-spring: linear(
     0, 0.002 0.6%, 0.007 1.2%, 0.015 1.8%, 0.026 2.4%, 0.041 3.1%, 0.06 3.8%,
@@ -593,6 +603,7 @@
 }
 
 @theme inline {
+  --color-primary-text: var(--primary-text);
   --color-toast-success: var(--toast-success-bg);
   --color-toast-success-border: var(--toast-success-border);
   --color-toast-success-foreground: var(--toast-success-text);
