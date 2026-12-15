@@ -2,7 +2,13 @@
 
 import * as React from "react"
 import { Toast as ToastPrimitive } from "@base-ui/react/toast"
-import { CheckIcon, CircleAlertIcon, LifeBuoyIcon, Loader2Icon, XIcon } from "lucide-react"
+import {
+  CheckIcon,
+  CircleAlertIcon,
+  LifeBuoyIcon,
+  Loader2Icon,
+  XIcon,
+} from "lucide-react"
 
 const HEIGHT = 40
 const WIDTH = 350
@@ -12,7 +18,6 @@ const PILL_PADDING = 10
 const MIN_OPEN_HEIGHT = 90
 const OPEN_AFTER_MS = 150
 const CLOSE_AFTER_MS = 4000
-const SWAP_CLOSE_MS = 200
 const HEADER_EXIT_MS = 420
 
 const PILL_TIMEOUT_MS = 6000
@@ -50,40 +55,25 @@ function PillToast({ toast }: { toast: ToastItem }) {
   const hasDescription = Boolean(view.description)
   const open = hasDescription && expanded && view.type !== "loading"
 
-  // A new message first closes the toast, then swaps in, so the old text
-  // never sits inside a body sized for the new one.
-  React.useEffect(() => {
-    const upToDate =
-      toast.updateKey === shownKey &&
-      toast.title === view.title &&
-      toast.description === view.description &&
-      toast.type === view.type
+  const upToDate =
+    toast.updateKey === shownKey &&
+    toast.title === view.title &&
+    toast.description === view.description &&
+    toast.type === view.type
 
-    if (upToDate) return
-
-    const swap = () => {
-      setView(toast)
-      setShownKey(toast.updateKey)
-    }
-
-    if (!open) {
-      swap()
-      return
-    }
-
+  // A new message closes the toast and swaps in during this same render, so
+  // the old text is never painted inside a body sized for the new one. The
+  // old header is kept for a moment so it can fade out.
+  if (!upToDate) {
+    setView(toast)
+    setShownKey(toast.updateKey)
     setExpanded(false)
-    const timer = setTimeout(swap, SWAP_CLOSE_MS)
-
-    return () => clearTimeout(timer)
-  }, [toast, view, shownKey, open])
-
-  React.useLayoutEffect(() => {
     setLayers((state) =>
-      headerKey(state.current) === headerKey(view)
-        ? { ...state, current: view }
-        : { current: view, previous: state.current },
+      headerKey(state.current) === headerKey(toast)
+        ? { ...state, current: toast }
+        : { current: toast, previous: state.current },
     )
-  }, [view])
+  }
 
   React.useEffect(() => {
     if (!layers.previous) return
