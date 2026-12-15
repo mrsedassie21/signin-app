@@ -25,13 +25,10 @@ export function AuthShell({
 }) {
 	return (
 		<main className="grid min-h-screen lg:grid-cols-2">
-			<section className="relative hidden overflow-hidden bg-zinc-950 p-10 text-zinc-50 lg:flex lg:flex-col">
-				<div
-					aria-hidden
-					className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(255,255,255,0.12),transparent_60%)]"
-				/>
+			<section className="relative hidden overflow-hidden bg-auth-panel p-10 text-auth-panel-foreground lg:flex lg:flex-col">
+				<div aria-hidden className="pointer-events-none absolute inset-0 auth-panel-glow" />
 				<Link to="/" className="relative flex items-center gap-2 text-lg font-semibold">
-					<span className="flex size-8 items-center justify-center rounded-md bg-zinc-50 text-zinc-950">
+					<span className="flex size-8 items-center justify-center rounded-md bg-auth-panel-foreground text-auth-panel">
 						<LockKeyhole className="size-4" />
 					</span>
 					Acme Inc
@@ -41,19 +38,25 @@ export function AuthShell({
 						“Sessions live in an encrypted, HTTP-only cookie, so the browser never sees anything it
 						could tamper with.”
 					</p>
-					<footer className="text-sm text-zinc-400">TanStack Start · Bun · iron-session</footer>
+					<footer className="text-sm text-auth-panel-muted">
+						TanStack Start · Bun · iron-session
+					</footer>
 				</blockquote>
 			</section>
 
 			<section className="relative flex items-center justify-center bg-muted/40 p-6 sm:p-10">
 				<ThemeToggle className="absolute top-4 right-4" />
-				<Card className="w-full max-w-sm shadow-sm">
+				<Card className="w-full max-w-sm">
 					<CardHeader>
-						<CardTitle className="text-2xl">{title}</CardTitle>
+						<CardTitle>
+							<h1 className="text-2xl">{title}</h1>
+						</CardTitle>
 						<CardDescription>{description}</CardDescription>
 					</CardHeader>
 					<CardContent>{children}</CardContent>
-					<CardFooter className="justify-center text-sm text-muted-foreground">{footer}</CardFooter>
+					<CardFooter className="justify-center">
+						<div className="text-sm text-muted-foreground">{footer}</div>
+					</CardFooter>
 				</Card>
 			</section>
 		</main>

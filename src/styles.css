@@ -604,6 +604,9 @@
 
 @theme inline {
   --color-primary-text: var(--primary-text);
+  --color-auth-panel: oklch(0.141 0.005 285.823);
+  --color-auth-panel-foreground: oklch(0.985 0 0);
+  --color-auth-panel-muted: oklch(0.705 0.015 286.067);
   --color-toast-success: var(--toast-success-bg);
   --color-toast-success-border: var(--toast-success-border);
   --color-toast-success-foreground: var(--toast-success-text);
@@ -675,4 +678,12 @@
     height: auto !important;
     overflow: visible !important;
   }
+}
+
+@utility auth-panel-glow {
+  background-image: radial-gradient(
+    ellipse at top left,
+    rgb(255 255 255 / 0.12),
+    transparent 60%
+  );
 }
