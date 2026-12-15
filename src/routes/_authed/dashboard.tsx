@@ -7,7 +7,6 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
-  CardTitle,
 } from '#/components/ui/card'
 import { getSessionDetailsFn } from '#/server/auth'
 

@@ -1,9 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import { Search, UserPlus, UserSearch } from "lucide-react";
+import { UserPlus, UserSearch } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import { Button } from "#/components/ui/button";
 import {
 	Command,
 	CommandDialog,
@@ -15,7 +14,6 @@ import {
 	CommandSeparator,
 	CommandShortcut,
 } from "#/components/ui/command";
-import { Kbd, KbdGroup } from "#/components/ui/kbd";
 import { Spinner } from "#/components/ui/spinner";
 import { customerQueries } from "#/features/customers/api/queries";
 import { formatPhone, initials } from "#/features/customers/lib/format";
@@ -81,23 +79,6 @@ export function CommandMenu({ nodes }: { nodes: Array<MenuNode> }) {
 
 	return (
 		<>
-			{/* <Button
-				variant="outline"
-				onClick={() => setOpen(true)}
-				className="w-full max-w-sm justify-between"
-				aria-label="Search pages and customers"
-			>
-				<span className="flex items-center gap-2 text-muted-foreground">
-					<Search />
-					<span className="hidden sm:inline">Search pages and customers…</span>
-					<span className="sm:hidden">Search…</span>
-				</span>
-				<KbdGroup className="hidden sm:inline-flex">
-					<Kbd>Ctrl</Kbd>
-					<Kbd>K</Kbd>
-				</KbdGroup>
-			</Button> */}
-
 			<CommandDialog
 				open={open}
 				onOpenChange={changeOpen}
