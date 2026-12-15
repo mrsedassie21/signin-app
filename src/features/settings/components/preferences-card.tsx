@@ -1,4 +1,4 @@
-import { Bell, BellRing, Monitor, Moon, PanelLeft, PanelTop, Sun } from "lucide-react";
+import { Bell, BellDot, BellRing, Monitor, Moon, PanelLeft, PanelTop, Sun } from "lucide-react";
 
 import { Button } from "#/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#/components/ui/card";
@@ -73,6 +73,13 @@ const TOAST_CHOICES: Array<Choice<ToastStyle>> = [
 		icon: BellRing,
 		preview: <ToastPreview variant="rich" />,
 	},
+	{
+		value: "pill",
+		label: "Pill",
+		hint: "A small pill that opens up to show the details.",
+		icon: BellDot,
+		preview: <ToastPreview variant="pill" />,
+	},
 ];
 
 const TOAST_SAMPLES = [
@@ -100,7 +107,7 @@ const TOAST_SAMPLES = [
 		title: "Could not save the customer",
 		description: "Check your connection and try again.",
 	},
-];
+] as const;
 
 export function PreferencesCard() {
 	const { theme } = useTheme();

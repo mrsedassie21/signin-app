@@ -120,6 +120,17 @@ export function LayoutPreview({ layout }: { layout: MenuLayout }) {
 }
 
 export function ToastPreview({ variant }: { variant: ToastStyle }) {
+	if (variant === "pill") {
+		return (
+			<div className="flex h-16 items-end justify-end rounded-lg border bg-background p-2">
+				<div className="flex items-center gap-1.5 rounded-full bg-foreground px-3 py-1.5 text-background">
+					<CircleCheck className="size-3.5 shrink-0" />
+					<div className="h-1.5 w-12 rounded-full bg-current opacity-70" />
+				</div>
+			</div>
+		);
+	}
+
 	return (
 		<div className="flex h-16 items-center rounded-lg border bg-background p-2">
 			<div

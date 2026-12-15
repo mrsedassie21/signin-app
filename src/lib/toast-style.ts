@@ -1,14 +1,16 @@
-export const TOAST_STYLES = ["classic", "rich"] as const;
+export const TOAST_STYLES = ["classic", "rich", "pill"] as const;
 
 export type ToastStyle = (typeof TOAST_STYLES)[number];
 
 const STORAGE_KEY = "toast-style";
 const CHANGE_EVENT = "toast-style-change";
 
-export const toastStyleScript = `(function(){try{if(localStorage.getItem("${STORAGE_KEY}")==="rich")document.documentElement.dataset.toast="rich"}catch(e){}})()`;
+export const toastStyleScript = `(function(){try{var s=localStorage.getItem("${STORAGE_KEY}");if(s==="rich"||s==="pill")document.documentElement.dataset.toast=s}catch(e){}})()`;
 
 export function readToastStyle(): ToastStyle {
-	return localStorage.getItem(STORAGE_KEY) === "rich" ? "rich" : "classic";
+	const stored = localStorage.getItem(STORAGE_KEY);
+
+	return TOAST_STYLES.find((style) => style === stored) ?? "classic";
 }
 
 function applyToastStyle(style: ToastStyle) {

@@ -5,9 +5,33 @@ import { Toast as ToastPrimitive } from "@base-ui/react/toast"
 import { cn } from "cn"
 
 import { Button } from "#/components/ui/button.tsx"
+import { PILL_TIMEOUT_MS, PILL_TOAST_ID, PillToastViewport } from "#/components/ui/toast-pill.tsx"
+import { useToastStyle } from "#/hooks/use-toast-style.ts"
 import { XIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
 
-const toast = ToastPrimitive.createToastManager()
+const toastManager = ToastPrimitive.createToastManager()
+
+type ToastOptions = Parameters<typeof toastManager.add>[0]
+
+function usesPillStyle() {
+  return typeof document !== "undefined" && document.documentElement.dataset.toast === "pill"
+}
+
+// The pill style shows one toast at a time, so every message shares an id
+// and a new one takes over the toast already on screen.
+const toast = {
+  ...toastManager,
+  add(options: ToastOptions) {
+    if (!usesPillStyle() || options.id) return toastManager.add(options)
+
+    return toastManager.add({
+      description: undefined,
+      type: undefined,
+      ...options,
+      id: PILL_TOAST_ID,
+    })
+  },
+}
 
 function ToastProvider({ ...props }: ToastPrimitive.Provider.Props) {
   return <ToastPrimitive.Provider {...props} />
@@ -199,16 +223,27 @@ function ToastList() {
 
 function Toaster({
   children,
-  toastManager = toast,
+  toastManager: manager = toastManager,
   ...props
 }: ToastPrimitive.Provider.Props) {
+  const { toastStyle } = useToastStyle()
+  const pill = toastStyle === "pill"
+
   return (
-    <ToastProvider toastManager={toastManager} {...props}>
+    <ToastProvider
+      toastManager={manager}
+      timeout={pill ? PILL_TIMEOUT_MS : undefined}
+      {...props}
+    >
       {children}
       <ToastPortal>
-        <ToastViewport>
-          <ToastList />
-        </ToastViewport>
+        {pill ? (
+          <PillToastViewport />
+        ) : (
+          <ToastViewport>
+            <ToastList />
+          </ToastViewport>
+        )}
       </ToastPortal>
     </ToastProvider>
   )
