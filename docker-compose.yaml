@@ -1,0 +1,51 @@
+services:
+  # ──── Dev ──────────────────────────────────
+  dev:
+    profiles: ["dev"]
+    container_name: signin-app-dev
+    build:
+      context: .
+      target: development
+      args:
+        HOST_UID: ${HOST_UID:-1000}
+        HOST_GID: ${HOST_GID:-1000}
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+    ports:
+      - "${APP_PORT:-3000}:3000"
+  # ──── Prod ──────────────────────────────────
+  prod:
+    profiles: ["prod"]
+    container_name: signin-app
+    build:
+      context: .
+      target: production
+    env_file:
+      - .env
+    volumes:
+      - data:/app/data
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    restart: unless-stopped
+  # ──── Release ──────────────────────────────────
+  release:
+    profiles: ["release"]
+    build:
+      context: .
+      target: releaser
+      args:
+        HOST_UID: ${HOST_UID:-1000}
+        HOST_GID: ${HOST_GID:-1000}
+    environment:
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+    volumes:
+      - .:/app
+      # GoReleaser builds the image with the Docker on this machine. The group
+      # below is the one that owns this socket, so the container may use it.
+      - /var/run/docker.sock:/var/run/docker.sock
+    group_add:
+      - "${DOCKER_GID:-0}"
+volumes:
+  data:
