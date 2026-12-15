@@ -100,8 +100,12 @@ export async function loadHighlighter(language: string) {
           line.map((token, index) => (
             <span
               key={index}
-              // oxlint-disable-next-line shadcn/no-inline-styles -- shiki only sets its own --shiki-* colour variables here
-              style={token.htmlStyle as React.CSSProperties}
+              style={
+                {
+                  "--shiki-light": token.htmlStyle?.["--shiki-light"],
+                  "--shiki-dark": token.htmlStyle?.["--shiki-dark"],
+                } as React.CSSProperties
+              }
               className="text-(--shiki-light) dark:text-(--shiki-dark)"
             >
               {token.content}
