@@ -5,19 +5,27 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#/com
 import { Field, FieldDescription, FieldGroup, FieldTitle } from "#/components/ui/field";
 import { toast } from "#/components/ui/toast";
 import { ToggleGroup, ToggleGroupItem } from "#/components/ui/toggle-group";
+import { useMenuLayout } from "#/hooks/use-menu-layout";
 import { useAccent, useTheme } from "#/hooks/use-theme";
 import { useToastStyle } from "#/hooks/use-toast-style";
+import { MENU_LAYOUTS } from "#/lib/menu-layout";
+import type { MenuLayout } from "#/lib/menu-layout";
 import { ACCENTS, THEMES } from "#/lib/theme";
 import type { Theme } from "#/lib/theme";
 import { TOAST_STYLES } from "#/lib/toast-style";
 import type { ToastStyle } from "#/lib/toast-style";
 
+const MENU_LABELS: Record<MenuLayout, string> = {
+	top: "Top bar",
+	left: "Sidebar",
+};
 const TOAST_LABELS: Record<ToastStyle, string> = { classic: "Classic", rich: "Rich colors" };
 
 export function AppearanceCard() {
 	const { theme, setTheme } = useTheme();
 	const { accent, setAccent } = useAccent();
 	const { toastStyle, setToastStyle } = useToastStyle();
+	const { menuLayout, setMenuLayout } = useMenuLayout();
 
 	function preview() {
 		toast.add({
@@ -33,8 +41,8 @@ export function AppearanceCard() {
 				<CardHeader>
 					<CardTitle>Appearance</CardTitle>
 					<CardDescription>
-						The accent the app picks up, whether it runs light or dark, and how toasts look. Kept in
-						this browser only.
+						The accent the app picks up, whether it runs light or dark, where the menu sits and how
+						toasts look. Kept in this browser only.
 					</CardDescription>
 				</CardHeader>
 				<CardContent>
@@ -73,6 +81,22 @@ export function AppearanceCard() {
 								{THEMES.map((mode) => (
 									<ToggleGroupItem key={mode} value={mode}>
 										<span className="capitalize">{mode}</span>
+									</ToggleGroupItem>
+								))}
+							</ToggleGroup>
+						</Field>
+						<Field>
+							<FieldTitle>Menu</FieldTitle>
+							<ToggleGroup
+								aria-label="Menu position"
+								variant="outline"
+								spacing={0}
+								value={[menuLayout]}
+								onValueChange={([next]) => next && setMenuLayout(next as MenuLayout)}
+							>
+								{MENU_LAYOUTS.map((layout) => (
+									<ToggleGroupItem key={layout} value={layout}>
+										{MENU_LABELS[layout]}
 									</ToggleGroupItem>
 								))}
 							</ToggleGroup>

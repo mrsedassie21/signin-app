@@ -1,29 +1,27 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Link, Outlet, createFileRoute, redirect, useRouter } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
-import { LogOut, Settings } from "lucide-react";
-import { useState } from "react";
+import { Link, Outlet, createFileRoute, redirect } from "@tanstack/react-router";
 
 import smartIcon from "#/assets/smart-icon.png";
 import { CommandMenu } from "#/components/command-menu";
 import { ThemeToggle } from "#/components/theme-toggle";
-import { Avatar, AvatarFallback } from "#/components/ui/avatar";
-import { Button } from "#/components/ui/button";
 import {
-	DropdownMenu,
-	DropdownMenuContent,
-	DropdownMenuGroup,
-	DropdownMenuItem,
-	DropdownMenuLabel,
-	DropdownMenuSeparator,
-	DropdownMenuTrigger,
-} from "#/components/ui/dropdown-menu";
-import { initials } from "#/features/customers/lib/format";
+	SidebarInset,
+	SidebarMenu,
+	SidebarMenuButton,
+	SidebarMenuItem,
+	SidebarProvider,
+	SidebarTrigger,
+} from "#/components/ui/sidebar";
+import { SidebarUserMenu, UserMenu } from "#/components/user-menu";
 import { menuQueries } from "#/features/menu/api/queries";
 import { AppMenuBar } from "#/features/menu/components/app-menu-bar";
+import { AppSidebar } from "#/features/menu/components/app-sidebar";
 import { MobileMenu } from "#/features/menu/components/mobile-menu";
 import { buildTree, navigableTree } from "#/features/menu/lib/tree";
-import { signOutFn } from "#/server/auth";
+import type { MenuNode } from "#/features/menu/types";
+import { useMenuLayout } from "#/hooks/use-menu-layout";
+import { readLayoutPrefs } from "#/lib/menu-layout";
+import type { User } from "#/server/db";
 
 export const Route = createFileRoute("/_authed")({
 	beforeLoad: ({ context, location }) => {
@@ -31,17 +29,28 @@ export const Route = createFileRoute("/_authed")({
 			throw redirect({ to: "/sign-in", search: { redirect: location.href } });
 		}
 
-		return { user: context.user };
+		return { user: context.user, ...readLayoutPrefs() };
 	},
 	loader: ({ context }) => context.queryClient.ensureQueryData(menuQueries.items()),
 	component: AuthedLayout,
 });
 
+type LayoutProps = { nodes: Array<MenuNode>; user: User };
+
 function AuthedLayout() {
-	const { user } = Route.useRouteContext();
+	const { user, sidebarOpen } = Route.useRouteContext();
 	const { data: items } = useSuspenseQuery(menuQueries.items());
+	const { menuLayout } = useMenuLayout();
 	const nodes = navigableTree(buildTree(items));
 
+	if (menuLayout === "left") {
+		return <SidebarLayout nodes={nodes} user={user} defaultOpen={sidebarOpen} />;
+	}
+
+	return <TopLayout nodes={nodes} user={user} />;
+}
+
+function TopLayout({ nodes, user }: LayoutProps) {
 	return (
 		<div className="min-h-screen bg-muted/40">
 			<header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur print:hidden">
@@ -76,43 +85,43 @@ function AuthedLayout() {
 	);
 }
 
-function UserMenu({ name, email }: { name: string; email: string }) {
-	const router = useRouter();
-	const signOut = useServerFn(signOutFn);
-	const [pending, setPending] = useState(false);
-
-	async function handleSignOut() {
-		setPending(true);
-		await signOut();
-		await router.navigate({ to: "/sign-in" });
-	}
-
+function SidebarLayout({ nodes, user, defaultOpen }: LayoutProps & { defaultOpen: boolean }) {
 	return (
-		<DropdownMenu>
-			<DropdownMenuTrigger
-				render={<Button variant="ghost" size="icon" aria-label={`Account: ${name}`} />}
-			>
-				<Avatar>
-					<AvatarFallback>{initials(name)}</AvatarFallback>
-				</Avatar>
-			</DropdownMenuTrigger>
-			<DropdownMenuContent align="end" className="w-56">
-				<DropdownMenuGroup>
-					<DropdownMenuLabel>
-						<span className="block truncate text-foreground">{name}</span>
-						<span className="block truncate">{email}</span>
-					</DropdownMenuLabel>
-				</DropdownMenuGroup>
-				<DropdownMenuSeparator />
-				<DropdownMenuItem render={<Link to="/settings" />}>
-					<Settings />
-					Settings
-				</DropdownMenuItem>
-				<DropdownMenuItem onClick={handleSignOut} disabled={pending}>
-					<LogOut />
-					Sign out
-				</DropdownMenuItem>
-			</DropdownMenuContent>
-		</DropdownMenu>
+		<SidebarProvider defaultOpen={defaultOpen}>
+			<AppSidebar
+				nodes={nodes}
+				header={<SidebarBrand />}
+				footer={<SidebarUserMenu name={user.name} email={user.email} />}
+			/>
+			<SidebarInset>
+				<header className="sticky top-0 z-40 flex h-14 shrink-0 items-center gap-3 border-b bg-background/95 px-4 backdrop-blur print:hidden">
+					<SidebarTrigger />
+					<div className="flex flex-1 justify-center">
+						<CommandMenu nodes={nodes} />
+					</div>
+					<ThemeToggle />
+				</header>
+				<div className="flex-1 bg-muted/40">
+					<div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+						<Outlet />
+					</div>
+				</div>
+			</SidebarInset>
+		</SidebarProvider>
+	);
+}
+
+function SidebarBrand() {
+	return (
+		<SidebarMenu>
+			<SidebarMenuItem>
+				<SidebarMenuButton size="lg" render={<Link to="/dashboard" />}>
+					<img src={smartIcon} alt="Smart" className="size-8 rounded-lg" />
+					<span className="font-semibold">
+						Smart <span className="text-muted-foreground">WebTool</span>
+					</span>
+				</SidebarMenuButton>
+			</SidebarMenuItem>
+		</SidebarMenu>
 	);
 }
