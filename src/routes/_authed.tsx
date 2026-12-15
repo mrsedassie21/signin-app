@@ -1,9 +1,10 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, Outlet, createFileRoute, redirect, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { LogOut, Settings, Zap } from "lucide-react";
+import { LogOut, Settings } from "lucide-react";
 import { useState } from "react";
 
+import smartIcon from "#/assets/smart-icon.png";
 import { CommandMenu } from "#/components/command-menu";
 import { ThemeToggle } from "#/components/theme-toggle";
 import { Avatar, AvatarFallback } from "#/components/ui/avatar";
@@ -49,9 +50,7 @@ function AuthedLayout() {
 						<MobileMenu nodes={nodes} />
 					</div>
 					<Link to="/dashboard" className="flex shrink-0 items-center gap-2 font-semibold">
-						<span className="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-							<Zap className="size-4" />
-						</span>
+						<img src={smartIcon} alt="Smart" className="size-7 rounded-lg" />
 						<span className="hidden sm:inline">
 							Smart <span className="text-muted-foreground">WebTool</span>
 						</span>

@@ -8,6 +8,7 @@ import { themeScript } from "#/lib/theme";
 import { toastStyleScript } from "#/lib/toast-style";
 import { getCurrentUserFn } from "#/server/auth";
 
+import smartIcon from "../assets/smart-icon.png";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRouteWithContext<{
@@ -21,7 +22,10 @@ export const Route = createRootRouteWithContext<{
 			{ name: "viewport", content: "width=device-width, initial-scale=1" },
 			{ title: "Sign in · TanStack Start" },
 		],
-		links: [{ rel: "stylesheet", href: appCss }],
+		links: [
+			{ rel: "stylesheet", href: appCss },
+			{ rel: "icon", type: "image/png", href: smartIcon },
+		],
 	}),
 	component: Outlet,
 	shellComponent: RootDocument,
