@@ -22,7 +22,7 @@ import {
 	InputGroupInput,
 	InputGroupText,
 } from "#/components/ui/input-group";
-import { NativeSelect, NativeSelectOption } from "#/components/ui/native-select";
+import { OptionSelect } from "#/components/option-select";
 import { RadioGroup, RadioGroupItem } from "#/components/ui/radio-group";
 import { Separator } from "#/components/ui/separator";
 import { Switch } from "#/components/ui/switch";
@@ -279,22 +279,19 @@ export function OrderForm({ customer }: { customer: Customer }) {
 									{(field) => (
 										<Field data-invalid={isInvalid(field.state.meta)}>
 											<FieldLabel htmlFor={field.name}>District</FieldLabel>
-											<NativeSelect
+											<OptionSelect
 												id={field.name}
 												name={field.name}
 												value={field.state.value}
 												onBlur={field.handleBlur}
-												onChange={(event) => field.handleChange(event.target.value)}
-												aria-invalid={isInvalid(field.state.meta)}
-												className="w-full"
-											>
-												<NativeSelectOption value="">Select a district</NativeSelectOption>
-												{catalog.districts.map((district) => (
-													<NativeSelectOption key={district.id} value={String(district.id)}>
-														{district.name}
-													</NativeSelectOption>
-												))}
-											</NativeSelect>
+												onValueChange={field.handleChange}
+												invalid={isInvalid(field.state.meta)}
+												placeholder="Select a district"
+												options={catalog.districts.map((district) => ({
+													value: String(district.id),
+													label: district.name,
+												}))}
+											/>
 											<FieldError errors={field.state.meta.errors} />
 										</Field>
 									)}
@@ -304,25 +301,17 @@ export function OrderForm({ customer }: { customer: Customer }) {
 									{(field) => (
 										<Field data-invalid={isInvalid(field.state.meta)}>
 											<FieldLabel htmlFor={field.name}>City, town or village</FieldLabel>
-											<NativeSelect
+											<OptionSelect
 												id={field.name}
 												name={field.name}
 												value={field.state.value}
 												disabled={!values.districtId}
 												onBlur={field.handleBlur}
-												onChange={(event) => field.handleChange(event.target.value)}
-												aria-invalid={isInvalid(field.state.meta)}
-												className="w-full"
-											>
-												<NativeSelectOption value="">
-													{values.districtId ? "Select a CTV" : "Select a district first"}
-												</NativeSelectOption>
-												{ctvs.map((ctv) => (
-													<NativeSelectOption key={ctv.id} value={String(ctv.id)}>
-														{ctv.name}
-													</NativeSelectOption>
-												))}
-											</NativeSelect>
+												onValueChange={field.handleChange}
+												invalid={isInvalid(field.state.meta)}
+												placeholder={values.districtId ? "Select a CTV" : "Select a district first"}
+												options={ctvs.map((ctv) => ({ value: String(ctv.id), label: ctv.name }))}
+											/>
 											<FieldError errors={field.state.meta.errors} />
 										</Field>
 									)}
@@ -333,31 +322,28 @@ export function OrderForm({ customer }: { customer: Customer }) {
 								{(field) => (
 									<Field data-invalid={isInvalid(field.state.meta)}>
 										<FieldLabel htmlFor={field.name}>Broadband speed</FieldLabel>
-										<NativeSelect
+										<OptionSelect
 											id={field.name}
 											name={field.name}
 											value={field.state.value}
 											disabled={!values.ctvId || speedsQuery.isPending}
 											onBlur={field.handleBlur}
-											onChange={(event) => field.handleChange(event.target.value)}
-											aria-invalid={isInvalid(field.state.meta)}
-											className="w-full"
-										>
-											<NativeSelectOption value="">
-												{!values.ctvId
+											onValueChange={field.handleChange}
+											invalid={isInvalid(field.state.meta)}
+											placeholder={
+												!values.ctvId
 													? "Select a location first"
 													: speedsQuery.isFetching
 														? "Loading speeds…"
 														: speeds.length
 															? "Select a speed"
-															: "No speeds offered here"}
-											</NativeSelectOption>
-											{speeds.map((s) => (
-												<NativeSelectOption key={s.id} value={String(s.id)}>
-													{s.name} · {formatMoney(s.price)}/mo{s.provider ? ` · ${s.provider}` : ""}
-												</NativeSelectOption>
-											))}
-										</NativeSelect>
+															: "No speeds offered here"
+											}
+											options={speeds.map((s) => ({
+												value: String(s.id),
+												label: `${s.name} · ${formatMoney(s.price)}/mo${s.provider ? ` · ${s.provider}` : ""}`,
+											}))}
+										/>
 										<FieldError errors={field.state.meta.errors} />
 									</Field>
 								)}
@@ -379,26 +365,26 @@ export function OrderForm({ customer }: { customer: Customer }) {
 										<FieldLabel htmlFor={field.name}>
 											{values.planType === "prepaid" ? "Months paid up front" : "Broadband deposit"}
 										</FieldLabel>
-										<NativeSelect
+										<OptionSelect
 											id={field.name}
 											name={field.name}
 											value={field.state.value}
 											onBlur={field.handleBlur}
-											onChange={(event) => field.handleChange(event.target.value)}
-											aria-invalid={isInvalid(field.state.meta)}
-											className="w-full"
-										>
-											<NativeSelectOption value="">Select months</NativeSelectOption>
-											{values.planType !== "prepaid" && (
-												<NativeSelectOption value="0">No deposit</NativeSelectOption>
-											)}
-											{Array.from({ length: MAX_DEPOSIT_MONTHS }, (_, i) => i + 1).map((months) => (
-												<NativeSelectOption key={months} value={String(months)}>
-													{months} {months === 1 ? "month" : "months"}
-													{speed ? ` · ${formatMoney(speed.price * months)}` : ""}
-												</NativeSelectOption>
-											))}
-										</NativeSelect>
+											onValueChange={field.handleChange}
+											invalid={isInvalid(field.state.meta)}
+											placeholder="Select months"
+											options={[
+												...(values.planType !== "prepaid"
+													? [{ value: "0", label: "No deposit" }]
+													: []),
+												...Array.from({ length: MAX_DEPOSIT_MONTHS }, (_, i) => i + 1).map(
+													(months) => ({
+														value: String(months),
+														label: `${months} ${months === 1 ? "month" : "months"}${speed ? ` · ${formatMoney(speed.price * months)}` : ""}`,
+													}),
+												),
+											]}
+										/>
 										<FieldError errors={field.state.meta.errors} />
 									</Field>
 								)}
@@ -493,22 +479,16 @@ export function OrderForm({ customer }: { customer: Customer }) {
 									{(field) => (
 										<Field data-invalid={isInvalid(field.state.meta)}>
 											<FieldLabel htmlFor={field.name}>IP type</FieldLabel>
-											<NativeSelect
+											<OptionSelect
 												id={field.name}
 												name={field.name}
 												value={field.state.value}
 												onBlur={field.handleBlur}
-												onChange={(event) => field.handleChange(event.target.value)}
-												aria-invalid={isInvalid(field.state.meta)}
-												className="w-full"
-											>
-												<NativeSelectOption value="">Select an IP type</NativeSelectOption>
-												{IP_TYPES.map((type) => (
-													<NativeSelectOption key={type} value={type}>
-														{type}
-													</NativeSelectOption>
-												))}
-											</NativeSelect>
+												onValueChange={field.handleChange}
+												invalid={isInvalid(field.state.meta)}
+												placeholder="Select an IP type"
+												options={IP_TYPES.map((type) => ({ value: type, label: type }))}
+											/>
 											<FieldError errors={field.state.meta.errors} />
 										</Field>
 									)}
@@ -518,26 +498,20 @@ export function OrderForm({ customer }: { customer: Customer }) {
 									{(field) => (
 										<Field data-invalid={isInvalid(field.state.meta)}>
 											<FieldLabel htmlFor={field.name}>IP amount</FieldLabel>
-											<NativeSelect
+											<OptionSelect
 												id={field.name}
 												name={field.name}
 												value={field.state.value}
 												disabled={!values.ipType}
 												onBlur={field.handleBlur}
-												onChange={(event) => field.handleChange(event.target.value)}
-												aria-invalid={isInvalid(field.state.meta)}
-												className="w-full"
-											>
-												<NativeSelectOption value="">
-													{values.ipType ? "Select an amount" : "Select an IP type first"}
-												</NativeSelectOption>
-												{ipServices.map((ip) => (
-													<NativeSelectOption key={ip.id} value={String(ip.id)}>
-														{ip.name}
-														{ip.price > 0 ? ` · ${formatMoney(ip.price)}/mo` : " · Free"}
-													</NativeSelectOption>
-												))}
-											</NativeSelect>
+												onValueChange={field.handleChange}
+												invalid={isInvalid(field.state.meta)}
+												placeholder={values.ipType ? "Select an amount" : "Select an IP type first"}
+												options={ipServices.map((ip) => ({
+													value: String(ip.id),
+													label: `${ip.name}${ip.price > 0 ? ` · ${formatMoney(ip.price)}/mo` : " · Free"}`,
+												}))}
+											/>
 											<FieldError errors={field.state.meta.errors} />
 										</Field>
 									)}
@@ -598,22 +572,19 @@ export function OrderForm({ customer }: { customer: Customer }) {
 										{(field) => (
 											<Field data-invalid={isInvalid(field.state.meta)}>
 												<FieldLabel htmlFor={field.name}>Voice plan</FieldLabel>
-												<NativeSelect
+												<OptionSelect
 													id={field.name}
 													name={field.name}
 													value={field.state.value}
 													onBlur={field.handleBlur}
-													onChange={(event) => selectVoicePlan(event.target.value)}
-													aria-invalid={isInvalid(field.state.meta)}
-													className="w-full"
-												>
-													<NativeSelectOption value="">Select a voice plan</NativeSelectOption>
-													{voicePlanTypes.map((planType) => (
-														<NativeSelectOption key={planType} value={planType}>
-															{VOICE_PLAN_LABEL[planType]}
-														</NativeSelectOption>
-													))}
-												</NativeSelect>
+													onValueChange={selectVoicePlan}
+													invalid={isInvalid(field.state.meta)}
+													placeholder="Select a voice plan"
+													options={voicePlanTypes.map((planType) => ({
+														value: planType,
+														label: VOICE_PLAN_LABEL[planType],
+													}))}
+												/>
 												<FieldError errors={field.state.meta.errors} />
 											</Field>
 										)}
@@ -633,23 +604,20 @@ export function OrderForm({ customer }: { customer: Customer }) {
 										{(field) => (
 											<Field data-invalid={isInvalid(field.state.meta)}>
 												<FieldLabel htmlFor={field.name}>Voice bundle</FieldLabel>
-												<NativeSelect
+												<OptionSelect
 													id={field.name}
 													name={field.name}
 													value={field.state.value}
 													disabled={bundlesForPlan.length === 0}
 													onBlur={field.handleBlur}
-													onChange={(event) => field.handleChange(event.target.value)}
-													aria-invalid={isInvalid(field.state.meta)}
-													className="w-full"
-												>
-													<NativeSelectOption value="">Select a bundle</NativeSelectOption>
-													{bundlesForPlan.map((b) => (
-														<NativeSelectOption key={b.id} value={String(b.id)}>
-															{b.name} · {formatMoney(b.price)}
-														</NativeSelectOption>
-													))}
-												</NativeSelect>
+													onValueChange={field.handleChange}
+													invalid={isInvalid(field.state.meta)}
+													placeholder="Select a bundle"
+													options={bundlesForPlan.map((b) => ({
+														value: String(b.id),
+														label: `${b.name} · ${formatMoney(b.price)}`,
+													}))}
+												/>
 												<FieldError errors={field.state.meta.errors} />
 											</Field>
 										)}
@@ -660,22 +628,20 @@ export function OrderForm({ customer }: { customer: Customer }) {
 											{(field) => (
 												<Field>
 													<FieldLabel htmlFor={field.name}>Voice lines</FieldLabel>
-													<NativeSelect
+													<OptionSelect
 														id={field.name}
 														name={field.name}
 														value={String(field.state.value)}
 														onBlur={field.handleBlur}
-														onChange={(event) => field.handleChange(Number(event.target.value))}
-														className="w-full"
-													>
-														{Array.from({ length: voiceBundle.maxLines }, (_, i) => i + 1).map(
-															(lines) => (
-																<NativeSelectOption key={lines} value={String(lines)}>
-																	{lines} {lines === 1 ? "line" : "lines"}
-																</NativeSelectOption>
-															),
-														)}
-													</NativeSelect>
+														onValueChange={(value) => field.handleChange(Number(value))}
+														options={Array.from(
+															{ length: voiceBundle.maxLines },
+															(_, i) => i + 1,
+														).map((lines) => ({
+															value: String(lines),
+															label: `${lines} ${lines === 1 ? "line" : "lines"}`,
+														}))}
+													/>
 													{voiceBundle.maxFreeLines ? (
 														<FieldDescription>
 															The first{" "}
