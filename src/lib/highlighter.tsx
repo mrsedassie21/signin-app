@@ -1,9 +1,6 @@
-import * as React from "react"
-import {
-  createHighlighterCore,
-  type GrammarState,
-  type HighlighterCore,
-} from "shiki/core"
+import type * as React from "react"
+import { createHighlighterCore } from "shiki/core"
+import type { GrammarState, HighlighterCore } from "shiki/core"
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript"
 
 // Add the languages you need. Each one loads the first time it is used.
@@ -103,6 +100,7 @@ export async function loadHighlighter(language: string) {
           line.map((token, index) => (
             <span
               key={index}
+              // oxlint-disable-next-line shadcn/no-inline-styles -- shiki only sets its own --shiki-* colour variables here
               style={token.htmlStyle as React.CSSProperties}
               className="text-(--shiki-light) dark:text-(--shiki-dark)"
             >
@@ -118,7 +116,7 @@ export async function loadHighlighter(language: string) {
 
 // Returns one React node per line, or null for a language that is not listed.
 export async function highlightCode(code: string, language: string) {
-  const highlighter = await loadHighlighter(language)
+  const loaded = await loadHighlighter(language)
 
-  return highlighter ? highlighter.highlight(code).lines : null
+  return loaded ? loaded.highlight(code).lines : null
 }
