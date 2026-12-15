@@ -75,7 +75,7 @@ function SignUpPage() {
         <FormError message={error} />
         <div className="grid gap-2">
           <Label htmlFor="name">Name</Label>
-          <Input id="name" name="name" autoComplete="name" required autoFocus />
+          <Input id="name" name="name" autoComplete="name" required />
         </div>
         <div className="grid gap-2">
           <Label htmlFor="email">Email</Label>

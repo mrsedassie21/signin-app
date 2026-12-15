@@ -81,7 +81,6 @@ function SignInPage() {
             placeholder="you@example.com"
             autoComplete="email"
             required
-            autoFocus
           />
         </div>
         <div className="grid gap-2">

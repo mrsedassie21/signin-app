@@ -30,10 +30,12 @@ type Props = {
 	children?: ReactNode;
 };
 
+const PASSWORD_ID = "confirm-password";
+
 export function ConfirmPasswordDialog({ open, onOpenChange, title, description, ...form }: Props) {
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
-			<DialogContent>
+			<DialogContent initialFocus={() => document.getElementById(PASSWORD_ID)}>
 				<DialogHeader>
 					<DialogTitle>{title}</DialogTitle>
 					<DialogDescription>{description}</DialogDescription>
@@ -74,11 +76,10 @@ function PasswordForm({
 			<form.Field name="password">
 				{(field) => (
 					<Field data-invalid={isInvalid(field.state.meta)}>
-						<FieldLabel htmlFor="confirm-password">Password</FieldLabel>
+						<FieldLabel htmlFor={PASSWORD_ID}>Password</FieldLabel>
 						<Input
-							id="confirm-password"
+							id={PASSWORD_ID}
 							type="password"
-							autoFocus
 							autoComplete="current-password"
 							value={field.state.value}
 							onBlur={field.handleBlur}

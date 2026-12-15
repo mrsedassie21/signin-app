@@ -117,7 +117,6 @@ export function CustomerSearchForm({
 										name={field.name}
 										type="search"
 										autoComplete="off"
-										autoFocus
 										placeholder="Search by name, customer ID, phone or Dedint account"
 										value={field.state.value}
 										onBlur={field.handleBlur}

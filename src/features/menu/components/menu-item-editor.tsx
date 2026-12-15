@@ -149,7 +149,6 @@ export function MenuItemEditor({
 									<FieldLabel htmlFor="menu-name">Name</FieldLabel>
 									<Input
 										id="menu-name"
-										autoFocus
 										autoComplete="off"
 										placeholder="e.g. Customer Manager"
 										value={field.state.value}
