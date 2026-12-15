@@ -47,7 +47,7 @@ export function ActivateForm({ order }: { order: OrderDetail }) {
 			smMac: "",
 			routerMac: "",
 			wirelessMac: "",
-		} as ActivateFormValues,
+		},
 		validators: { onSubmit: activateSchema },
 		onSubmit: async ({ value }) => {
 			await activate.mutateAsync(value);
