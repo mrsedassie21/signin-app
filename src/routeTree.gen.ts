@@ -19,6 +19,7 @@ import { Route as AuthedBroadbandNewRouteImport } from './routes/_authed/broadba
 import { Route as AuthedCustomersIndexRouteImport } from './routes/_authed/customers/index'
 import { Route as AuthedCustomersCustomerIdRouteImport } from './routes/_authed/customers/$customerId'
 import { Route as AuthedCustomersNewRouteImport } from './routes/_authed/customers/new'
+import { Route as AuthedSettingsIndexRouteImport } from './routes/_authed/settings/index'
 import { Route as AuthedSettingsMenusRouteImport } from './routes/_authed/settings/menus'
 import { Route as AuthedBroadbandOrdersOrderIdIndexRouteImport } from './routes/_authed/broadband/orders/$orderId/index'
 import { Route as AuthedBroadbandOrdersOrderIdActivateRouteImport } from './routes/_authed/broadband/orders/$orderId/activate'
@@ -73,6 +74,11 @@ const AuthedCustomersNewRoute = AuthedCustomersNewRouteImport.update({
   path: '/customers/new',
   getParentRoute: () => AuthedRoute,
 } as any)
+const AuthedSettingsIndexRoute = AuthedSettingsIndexRouteImport.update({
+  id: '/settings/',
+  path: '/settings/',
+  getParentRoute: () => AuthedRoute,
+} as any)
 const AuthedSettingsMenusRoute = AuthedSettingsMenusRouteImport.update({
   id: '/settings/menus',
   path: '/settings/menus',
@@ -102,6 +108,7 @@ export interface FileRoutesByFullPath {
   '/settings/menus': typeof AuthedSettingsMenusRoute
   '/broadband/': typeof AuthedBroadbandIndexRoute
   '/customers/': typeof AuthedCustomersIndexRoute
+  '/settings/': typeof AuthedSettingsIndexRoute
   '/broadband/orders/$orderId/activate': typeof AuthedBroadbandOrdersOrderIdActivateRoute
   '/broadband/orders/$orderId/': typeof AuthedBroadbandOrdersOrderIdIndexRoute
 }
@@ -116,6 +123,7 @@ export interface FileRoutesByTo {
   '/settings/menus': typeof AuthedSettingsMenusRoute
   '/broadband': typeof AuthedBroadbandIndexRoute
   '/customers': typeof AuthedCustomersIndexRoute
+  '/settings': typeof AuthedSettingsIndexRoute
   '/broadband/orders/$orderId/activate': typeof AuthedBroadbandOrdersOrderIdActivateRoute
   '/broadband/orders/$orderId': typeof AuthedBroadbandOrdersOrderIdIndexRoute
 }
@@ -132,6 +140,7 @@ export interface FileRoutesById {
   '/_authed/settings/menus': typeof AuthedSettingsMenusRoute
   '/_authed/broadband/': typeof AuthedBroadbandIndexRoute
   '/_authed/customers/': typeof AuthedCustomersIndexRoute
+  '/_authed/settings/': typeof AuthedSettingsIndexRoute
   '/_authed/broadband/orders/$orderId/activate': typeof AuthedBroadbandOrdersOrderIdActivateRoute
   '/_authed/broadband/orders/$orderId/': typeof AuthedBroadbandOrdersOrderIdIndexRoute
 }
@@ -148,6 +157,7 @@ export interface FileRouteTypes {
     | '/settings/menus'
     | '/broadband/'
     | '/customers/'
+    | '/settings/'
     | '/broadband/orders/$orderId/activate'
     | '/broadband/orders/$orderId/'
   fileRoutesByTo: FileRoutesByTo
@@ -162,6 +172,7 @@ export interface FileRouteTypes {
     | '/settings/menus'
     | '/broadband'
     | '/customers'
+    | '/settings'
     | '/broadband/orders/$orderId/activate'
     | '/broadband/orders/$orderId'
   id:
@@ -177,6 +188,7 @@ export interface FileRouteTypes {
     | '/_authed/settings/menus'
     | '/_authed/broadband/'
     | '/_authed/customers/'
+    | '/_authed/settings/'
     | '/_authed/broadband/orders/$orderId/activate'
     | '/_authed/broadband/orders/$orderId/'
   fileRoutesById: FileRoutesById
@@ -260,6 +272,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedCustomersNewRouteImport
       parentRoute: typeof AuthedRoute
     }
+    '/_authed/settings/': {
+      id: '/_authed/settings/'
+      path: '/settings'
+      fullPath: '/settings/'
+      preLoaderRoute: typeof AuthedSettingsIndexRouteImport
+      parentRoute: typeof AuthedRoute
+    }
     '/_authed/settings/menus': {
       id: '/_authed/settings/menus'
       path: '/settings/menus'
@@ -292,6 +311,7 @@ interface AuthedRouteChildren {
   AuthedSettingsMenusRoute: typeof AuthedSettingsMenusRoute
   AuthedBroadbandIndexRoute: typeof AuthedBroadbandIndexRoute
   AuthedCustomersIndexRoute: typeof AuthedCustomersIndexRoute
+  AuthedSettingsIndexRoute: typeof AuthedSettingsIndexRoute
   AuthedBroadbandOrdersOrderIdActivateRoute: typeof AuthedBroadbandOrdersOrderIdActivateRoute
   AuthedBroadbandOrdersOrderIdIndexRoute: typeof AuthedBroadbandOrdersOrderIdIndexRoute
 }
@@ -304,6 +324,7 @@ const AuthedRouteChildren: AuthedRouteChildren = {
   AuthedSettingsMenusRoute: AuthedSettingsMenusRoute,
   AuthedBroadbandIndexRoute: AuthedBroadbandIndexRoute,
   AuthedCustomersIndexRoute: AuthedCustomersIndexRoute,
+  AuthedSettingsIndexRoute: AuthedSettingsIndexRoute,
   AuthedBroadbandOrdersOrderIdActivateRoute:
     AuthedBroadbandOrdersOrderIdActivateRoute,
   AuthedBroadbandOrdersOrderIdIndexRoute:

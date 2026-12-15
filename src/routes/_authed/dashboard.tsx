@@ -29,13 +29,9 @@ function DashboardPage() {
     <div className="space-y-8">
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">
-          Hi, {user.name.split(' ')[0]} 👋
+          Hi, {user.name.split(' ')[0]} 
         </h1>
-        <p className="mt-1 text-muted-foreground">
-          You’re signed in. This page is only reachable with a valid session cookie.
-        </p>
       </div>
-
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat icon={<ShieldCheck />} label="Account" value={user.email} />
         <Stat
@@ -54,35 +50,6 @@ function DashboardPage() {
           value={`${Math.round(ttlSeconds / 86400)} days`}
         />
       </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>How this session works</CardTitle>
-          <CardDescription>
-            The pieces that keep you signed in.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <ol className="list-decimal space-y-2 pl-5 text-sm text-muted-foreground">
-            <li>
-              Signing in runs a server function that checks your password with{' '}
-              <code className="text-foreground">Bun.password</code> (argon2id).
-            </li>
-            <li>
-              Your user ID is sealed into an encrypted, <code className="text-foreground">HttpOnly</code>,{' '}
-              <code className="text-foreground">SameSite=Lax</code> cookie by iron-session.
-            </li>
-            <li>
-              The root route loads the current user in <code className="text-foreground">beforeLoad</code>,
-              and the <code className="text-foreground">_authed</code> layout redirects to sign-in when there is none.
-            </li>
-            <li>
-              This page’s data comes from a server function that checks the session on its own,
-              so the data stays protected even if the route guard were bypassed.
-            </li>
-          </ol>
-        </CardContent>
-      </Card>
     </div>
   )
 }

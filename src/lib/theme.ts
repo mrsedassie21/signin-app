@@ -1,6 +1,6 @@
-export type Theme = "light" | "dark" | "system";
+export const THEMES = ["light", "dark", "system"] as const;
 
-export const THEMES: Array<Theme> = ["light", "dark", "system"];
+export type Theme = (typeof THEMES)[number];
 
 const STORAGE_KEY = "theme";
 const CHANGE_EVENT = "theme-change";
