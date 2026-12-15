@@ -27,7 +27,11 @@ export function AppMenuBar({ nodes }: { nodes: Array<MenuNode> }) {
 					if (node.children.length === 0 && node.url) {
 						return (
 							<NavigationMenuItem key={node.id}>
-								<Button variant="ghost" nativeButton={false} render={<MenuLink url={node.url} />}>
+								<Button
+									variant={active ? "secondary" : "ghost"}
+									nativeButton={false}
+									render={<MenuLink url={node.url} aria-current={active ? "page" : undefined} />}
+								>
 									<MenuIcon name={node.icon} />
 									{node.name}
 								</Button>
@@ -37,13 +41,10 @@ export function AppMenuBar({ nodes }: { nodes: Array<MenuNode> }) {
 
 					return (
 						<NavigationMenuItem key={node.id}>
-							<NavigationMenuTrigger>
+							<NavigationMenuTrigger aria-current={active ? "true" : undefined}>
 								<span className="flex items-center gap-2">
 									<MenuIcon name={node.icon} className="size-4 text-muted-foreground" />
 									{node.name}
-									{active && (
-										<span className="size-1.5 rounded-full bg-primary" aria-label="(current)" />
-									)}
 								</span>
 							</NavigationMenuTrigger>
 							<NavigationMenuContent>
