@@ -11,6 +11,7 @@ import type {
 
 import { findCtv, listCtvs, listDistricts } from "./broadband-db";
 import { db } from "./db";
+import { required } from "./row";
 
 const SEARCH_LIMIT = 100;
 
@@ -96,9 +97,9 @@ function addMissingColumns(table: string, columns: Record<string, string>) {
 }
 
 function seedReferenceData() {
-	const { count } = db
-		.query<{ count: number }, []>("SELECT COUNT(*) AS count FROM ethnicity")
-		.get()!;
+	const { count } = required(
+		db.query<{ count: number }, []>("SELECT COUNT(*) AS count FROM ethnicity").get(),
+	);
 
 	if (count > 0) return;
 
@@ -458,12 +459,14 @@ export type NewCustomer = {
 };
 
 function nextCustomerId() {
-	const { last } = db
-		.query<{ last: number }, []>(
-			`SELECT COALESCE(MAX(CAST(SUBSTR(cust_id, 2) AS INTEGER)), 100000) AS last
+	const { last } = required(
+		db
+			.query<{ last: number }, []>(
+				`SELECT COALESCE(MAX(CAST(SUBSTR(cust_id, 2) AS INTEGER)), 100000) AS last
        FROM crm_customer WHERE cust_id GLOB 'C[0-9]*'`,
-		)
-		.get()!;
+			)
+			.get(),
+	);
 
 	return `C${last + 1}`;
 }

@@ -2,6 +2,7 @@ import { MENU_ICON_NAMES, ROOT_ID } from "#/features/menu/types";
 import type { MenuIconName, MenuItem } from "#/features/menu/types";
 
 import { db } from "./db";
+import { required } from "./row";
 
 // Same shape as the legacy `module` table: top-level menus have moduleparent 0
 // and `menu` decides whether an item shows in the menu bar.
@@ -30,7 +31,9 @@ type SeedItem = {
 };
 
 function seedMenu() {
-	const { count } = db.query<{ count: number }, []>("SELECT COUNT(*) AS count FROM module").get()!;
+	const { count } = required(
+		db.query<{ count: number }, []>("SELECT COUNT(*) AS count FROM module").get(),
+	);
 
 	if (count > 0) return;
 
@@ -108,14 +111,16 @@ function seedMenu() {
 
 	const insertAll = (items: Array<SeedItem>, parentId: number) => {
 		items.forEach((item, index) => {
-			const { moduleid } = insert.get(
-				item.name,
-				item.url ?? null,
-				parentId,
-				(index + 1) * 10,
-				item.description ?? null,
-				item.icon ?? null,
-			)!;
+			const { moduleid } = required(
+				insert.get(
+					item.name,
+					item.url ?? null,
+					parentId,
+					(index + 1) * 10,
+					item.description ?? null,
+					item.icon ?? null,
+				),
+			);
 			insertAll(item.children ?? [], moduleid);
 		});
 	};
@@ -175,11 +180,13 @@ export function listDescendantIds(id: number) {
 
 function nextSort(parentId: number) {
 	return (
-		(db
-			.query<{ last: number | null }, [number]>(
-				"SELECT MAX(sort) AS last FROM module WHERE moduleparent = ?",
-			)
-			.get(parentId)!.last ?? 0) + 10
+		(required(
+			db
+				.query<{ last: number | null }, [number]>(
+					"SELECT MAX(sort) AS last FROM module WHERE moduleparent = ?",
+				)
+				.get(parentId),
+		).last ?? 0) + 10
 	);
 }
 
@@ -193,20 +200,22 @@ export type MenuItemInput = {
 };
 
 export function insertMenuItem(input: MenuItemInput) {
-	return db
-		.query<{ moduleid: number }, Array<string | number | null>>(
-			`INSERT INTO module (modulename, moduleurl, moduleparent, sort, menu, description, icon)
+	return required(
+		db
+			.query<{ moduleid: number }, Array<string | number | null>>(
+				`INSERT INTO module (modulename, moduleurl, moduleparent, sort, menu, description, icon)
        VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING moduleid`,
-		)
-		.get(
-			input.name,
-			input.url,
-			input.parentId,
-			nextSort(input.parentId),
-			input.visible ? 1 : 0,
-			input.description,
-			input.icon,
-		)!.moduleid;
+			)
+			.get(
+				input.name,
+				input.url,
+				input.parentId,
+				nextSort(input.parentId),
+				input.visible ? 1 : 0,
+				input.description,
+				input.icon,
+			),
+	).moduleid;
 }
 
 export function updateMenuItem(id: number, input: MenuItemInput) {
@@ -233,11 +242,13 @@ export function updateMenuItem(id: number, input: MenuItemInput) {
 }
 
 export function countChildren(id: number) {
-	return db
-		.query<{ count: number }, [number]>(
-			"SELECT COUNT(*) AS count FROM module WHERE moduleparent = ?",
-		)
-		.get(id)!.count;
+	return required(
+		db
+			.query<{ count: number }, [number]>(
+				"SELECT COUNT(*) AS count FROM module WHERE moduleparent = ?",
+			)
+			.get(id),
+	).count;
 }
 
 export function deleteMenuItem(id: number) {

@@ -15,6 +15,7 @@ import type {
 import type { QuoteLine } from "#/features/broadband/lib/pricing";
 
 import { db } from "./db";
+import { required } from "./row";
 
 // Table and column names follow the legacy newSWTool Postgres schema so the
 // queries can move to that database with little change.
@@ -127,9 +128,9 @@ db.run(`
 seedCatalog();
 
 function seedCatalog() {
-	const { count } = db
-		.query<{ count: number }, []>("SELECT COUNT(*) AS count FROM dedint_service")
-		.get()!;
+	const { count } = required(
+		db.query<{ count: number }, []>("SELECT COUNT(*) AS count FROM dedint_service").get(),
+	);
 
 	if (count > 0) return;
 
@@ -342,10 +343,11 @@ export function listIpServices() {
        ORDER BY service_id`,
 		)
 		.all()
-		.map((service) => ({
-			...service,
-			ipType: (service.name.includes("Private IP") ? "Private IP" : "Public IP") as IpType,
-		}));
+		.map((service) => {
+			const ipType: IpType = service.name.includes("Private IP") ? "Private IP" : "Public IP";
+
+			return { ...service, ipType };
+		});
 }
 
 const speedSelect = `
@@ -440,11 +442,13 @@ export function findNetflixService(speedServiceId: number) {
 }
 
 export function countFreeNetflixCards() {
-	return db
-		.query<{ count: number }, []>(
-			"SELECT COUNT(*) AS count FROM dedint_cards WHERE type_id = 1 AND dedint_account_id IS NULL",
-		)
-		.get()!.count;
+	return required(
+		db
+			.query<{ count: number }, []>(
+				"SELECT COUNT(*) AS count FROM dedint_cards WHERE type_id = 1 AND dedint_account_id IS NULL",
+			)
+			.get(),
+	).count;
 }
 
 export type NewOrder = {
@@ -472,38 +476,40 @@ export type NewOrder = {
 export function insertOrder(order: NewOrder) {
 	return db.transaction(() => {
 		const paid = order.total === 0;
-		const { id } = db
-			.query<{ id: number }, Array<string | number | null>>(
-				`INSERT INTO broadband_invoice
+		const { id } = required(
+			db
+				.query<{ id: number }, Array<string | number | null>>(
+					`INSERT INTO broadband_invoice
           (cust_id, plan_type, account_type, ctv_id, service, service_price, deposit_months, installation_fee,
            discount, deposit, total, ip_service_id, ip_service_id_price, voice_service_id, voice_lines,
            netflix_service_id, seller_id, seller_name, cashier_id, cashier_name, payment_regtimestamp, status_id)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ${paid ? "datetime('now')" : "NULL"}, ?)
          RETURNING id`,
-			)
-			.get(
-				order.customerId,
-				order.planType,
-				order.accountTypeId,
-				order.ctvId,
-				order.serviceId,
-				order.servicePrice,
-				order.depositMonths,
-				order.installationFee,
-				order.discount,
-				order.deposit,
-				order.total,
-				order.ipServiceId,
-				order.ipServicePrice,
-				order.voiceServiceId,
-				order.voiceLines,
-				order.netflixServiceId,
-				order.sellerId,
-				order.sellerName,
-				paid ? order.sellerId : null,
-				paid ? order.sellerName : null,
-				paid ? ORDER_STATUS.paid : ORDER_STATUS.pending,
-			)!;
+				)
+				.get(
+					order.customerId,
+					order.planType,
+					order.accountTypeId,
+					order.ctvId,
+					order.serviceId,
+					order.servicePrice,
+					order.depositMonths,
+					order.installationFee,
+					order.discount,
+					order.deposit,
+					order.total,
+					order.ipServiceId,
+					order.ipServicePrice,
+					order.voiceServiceId,
+					order.voiceLines,
+					order.netflixServiceId,
+					order.sellerId,
+					order.sellerName,
+					paid ? order.sellerId : null,
+					paid ? order.sellerName : null,
+					paid ? ORDER_STATUS.paid : ORDER_STATUS.pending,
+				),
+		);
 
 		const item = db.query(
 			`INSERT INTO broadband_invoice_items (invoice_id, name, unit_price, quantity, discount, subtotal)
@@ -633,7 +639,7 @@ export function findOrder(id: number): OrderDetail | null {
 		ipServiceName: row.ip_service_name,
 		ipServicePrice: row.ip_service_id_price,
 		items,
-		customer: findCustomer(row.cust_id)!,
+		customer: required(findCustomer(row.cust_id)),
 		cashierName: row.cashier_name,
 		paidAt: row.payment_regtimestamp,
 		account: account ?? null,
@@ -708,28 +714,30 @@ export type NewAccount = {
 
 export function activateOrder(account: NewAccount) {
 	return db.transaction(() => {
-		const { id } = db
-			.query<{ id: number }, Array<string | number | null>>(
-				`INSERT INTO dedint_account
+		const { id } = required(
+			db
+				.query<{ id: number }, Array<string | number | null>>(
+					`INSERT INTO dedint_account
           (cust_id, invoice_id, username, password_hash, sm_mac, router_mac, wireless_mac, service_id, plan_type,
            expires_at, created_by)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?,
                  ${account.planType === "prepaid" ? `datetime('now', '+' || ? || ' months')` : "?"}, ?)
          RETURNING id`,
-			)
-			.get(
-				account.customerId,
-				account.orderId,
-				account.username,
-				account.passwordHash,
-				account.smMac,
-				account.routerMac,
-				account.wirelessMac,
-				account.serviceId,
-				account.planType,
-				account.planType === "prepaid" ? account.depositMonths : null,
-				account.createdBy,
-			)!;
+				)
+				.get(
+					account.customerId,
+					account.orderId,
+					account.username,
+					account.passwordHash,
+					account.smMac,
+					account.routerMac,
+					account.wirelessMac,
+					account.serviceId,
+					account.planType,
+					account.planType === "prepaid" ? account.depositMonths : null,
+					account.createdBy,
+				),
+		);
 
 		if (account.assignNetflixCard) {
 			const card = db

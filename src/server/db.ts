@@ -1,5 +1,6 @@
 import { Database } from 'bun:sqlite'
 import { mkdirSync } from 'node:fs'
+import { required } from './row'
 
 type UserRow = {
   id: number
@@ -16,7 +17,7 @@ export type User = {
   createdAt: string
 }
 
-const globalForDb = globalThis as unknown as { __db?: Database }
+const globalForDb = globalThis as unknown as { appDb?: Database }
 
 function openDatabase() {
   mkdirSync('data', { recursive: true })
@@ -37,7 +38,7 @@ function openDatabase() {
   return db
 }
 
-export const db = (globalForDb.__db ??= openDatabase())
+export const db = (globalForDb.appDb ??= openDatabase())
 
 export function findUserByEmail(email: string) {
   return db
@@ -52,11 +53,11 @@ export function findUserById(id: number) {
 }
 
 export function createUser(name: string, email: string, passwordHash: string) {
-  return db
+  return required(db
     .query<UserRow, [string, string, string]>(
       'INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?) RETURNING *',
     )
-    .get(name, email, passwordHash)!
+    .get(name, email, passwordHash))
 }
 
 export function toPublicUser(row: UserRow): User {
