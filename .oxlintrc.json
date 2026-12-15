@@ -77,7 +77,8 @@
 					"fill",
 					"transformOrigin",
 					"overflow"
-				]
+				],
+				"allowDynamicIdentifiers": ["chartColorVars"]
 			}
 		],
 		"shadcn/no-unknown-classes": [
@@ -90,17 +91,10 @@
 	},
 	"overrides": [
 		{
-			"files": ["src/components/ui/**", "src/hooks/use-mobile.ts"],
+			"files": ["src/components/ui/**"],
 			"rules": {
-				"no-shadow": "off",
-				"no-underscore-dangle": "off",
-				"react/no-unstable-nested-components": "off",
-				"react/set-state-in-effect": "off",
 				"shadcn/no-restyle": "off",
-				"shadcn/no-raw-colors": "off",
 				"shadcn/no-arbitrary-values": "off",
-				"shadcn/no-inline-styles": "off",
-				"shadcn/no-unknown-classes": "off",
 				"shadcn/require-static-classes": "off"
 			}
 		}
