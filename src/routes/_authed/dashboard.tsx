@@ -55,13 +55,15 @@ function DashboardPage() {
 
 function Stat({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
   return (
-    <Card className="gap-2 py-5">
-      <CardHeader className="flex flex-row items-center justify-between px-5 [&_svg]:size-4 [&_svg]:text-muted-foreground">
+    <Card size="sm">
+      <CardHeader className="flex flex-row items-center justify-between">
         <CardDescription>{label}</CardDescription>
-        {icon}
+        <span className="text-muted-foreground [&_svg]:size-4">{icon}</span>
       </CardHeader>
-      <CardContent className="truncate px-5 font-medium" title={value}>
-        {value}
+      <CardContent>
+        <p className="truncate font-medium" title={value}>
+          {value}
+        </p>
       </CardContent>
     </Card>
   )
