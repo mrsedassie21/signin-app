@@ -1,7 +1,8 @@
 import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
 import { createUser, findUserByEmail, toPublicUser } from './db'
-import { authMiddleware, currentUser } from './middleware'
+import { currentUser } from './current-user'
+import { authMiddleware } from './middleware'
 import { getAppSession, SESSION_TTL_SECONDS } from './session'
 
 const signInSchema = z.object({

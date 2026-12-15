@@ -14,6 +14,14 @@ import { Route as AuthedRouteImport } from './routes/_authed'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as SignUpRouteImport } from './routes/sign-up'
 import { Route as AuthedDashboardRouteImport } from './routes/_authed/dashboard'
+import { Route as AuthedBroadbandIndexRouteImport } from './routes/_authed/broadband/index'
+import { Route as AuthedBroadbandNewRouteImport } from './routes/_authed/broadband/new'
+import { Route as AuthedCustomersIndexRouteImport } from './routes/_authed/customers/index'
+import { Route as AuthedCustomersCustomerIdRouteImport } from './routes/_authed/customers/$customerId'
+import { Route as AuthedCustomersNewRouteImport } from './routes/_authed/customers/new'
+import { Route as AuthedSettingsMenusRouteImport } from './routes/_authed/settings/menus'
+import { Route as AuthedBroadbandOrdersOrderIdIndexRouteImport } from './routes/_authed/broadband/orders/$orderId/index'
+import { Route as AuthedBroadbandOrdersOrderIdActivateRouteImport } from './routes/_authed/broadband/orders/$orderId/activate'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -39,18 +47,77 @@ const AuthedDashboardRoute = AuthedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthedRoute,
 } as any)
+const AuthedBroadbandIndexRoute = AuthedBroadbandIndexRouteImport.update({
+  id: '/broadband/',
+  path: '/broadband/',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedBroadbandNewRoute = AuthedBroadbandNewRouteImport.update({
+  id: '/broadband/new',
+  path: '/broadband/new',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedCustomersIndexRoute = AuthedCustomersIndexRouteImport.update({
+  id: '/customers/',
+  path: '/customers/',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedCustomersCustomerIdRoute =
+  AuthedCustomersCustomerIdRouteImport.update({
+    id: '/customers/$customerId',
+    path: '/customers/$customerId',
+    getParentRoute: () => AuthedRoute,
+  } as any)
+const AuthedCustomersNewRoute = AuthedCustomersNewRouteImport.update({
+  id: '/customers/new',
+  path: '/customers/new',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedSettingsMenusRoute = AuthedSettingsMenusRouteImport.update({
+  id: '/settings/menus',
+  path: '/settings/menus',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedBroadbandOrdersOrderIdIndexRoute =
+  AuthedBroadbandOrdersOrderIdIndexRouteImport.update({
+    id: '/broadband/orders/$orderId/',
+    path: '/broadband/orders/$orderId/',
+    getParentRoute: () => AuthedRoute,
+  } as any)
+const AuthedBroadbandOrdersOrderIdActivateRoute =
+  AuthedBroadbandOrdersOrderIdActivateRouteImport.update({
+    id: '/broadband/orders/$orderId/activate',
+    path: '/broadband/orders/$orderId/activate',
+    getParentRoute: () => AuthedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
   '/dashboard': typeof AuthedDashboardRoute
+  '/broadband/new': typeof AuthedBroadbandNewRoute
+  '/customers/$customerId': typeof AuthedCustomersCustomerIdRoute
+  '/customers/new': typeof AuthedCustomersNewRoute
+  '/settings/menus': typeof AuthedSettingsMenusRoute
+  '/broadband/': typeof AuthedBroadbandIndexRoute
+  '/customers/': typeof AuthedCustomersIndexRoute
+  '/broadband/orders/$orderId/activate': typeof AuthedBroadbandOrdersOrderIdActivateRoute
+  '/broadband/orders/$orderId/': typeof AuthedBroadbandOrdersOrderIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
   '/dashboard': typeof AuthedDashboardRoute
+  '/broadband/new': typeof AuthedBroadbandNewRoute
+  '/customers/$customerId': typeof AuthedCustomersCustomerIdRoute
+  '/customers/new': typeof AuthedCustomersNewRoute
+  '/settings/menus': typeof AuthedSettingsMenusRoute
+  '/broadband': typeof AuthedBroadbandIndexRoute
+  '/customers': typeof AuthedCustomersIndexRoute
+  '/broadband/orders/$orderId/activate': typeof AuthedBroadbandOrdersOrderIdActivateRoute
+  '/broadband/orders/$orderId': typeof AuthedBroadbandOrdersOrderIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -59,12 +126,44 @@ export interface FileRoutesById {
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
   '/_authed/dashboard': typeof AuthedDashboardRoute
+  '/_authed/broadband/new': typeof AuthedBroadbandNewRoute
+  '/_authed/customers/$customerId': typeof AuthedCustomersCustomerIdRoute
+  '/_authed/customers/new': typeof AuthedCustomersNewRoute
+  '/_authed/settings/menus': typeof AuthedSettingsMenusRoute
+  '/_authed/broadband/': typeof AuthedBroadbandIndexRoute
+  '/_authed/customers/': typeof AuthedCustomersIndexRoute
+  '/_authed/broadband/orders/$orderId/activate': typeof AuthedBroadbandOrdersOrderIdActivateRoute
+  '/_authed/broadband/orders/$orderId/': typeof AuthedBroadbandOrdersOrderIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sign-in' | '/sign-up' | '/dashboard'
+  fullPaths:
+    | '/'
+    | '/sign-in'
+    | '/sign-up'
+    | '/dashboard'
+    | '/broadband/new'
+    | '/customers/$customerId'
+    | '/customers/new'
+    | '/settings/menus'
+    | '/broadband/'
+    | '/customers/'
+    | '/broadband/orders/$orderId/activate'
+    | '/broadband/orders/$orderId/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/sign-in' | '/sign-up' | '/dashboard'
+  to:
+    | '/'
+    | '/sign-in'
+    | '/sign-up'
+    | '/dashboard'
+    | '/broadband/new'
+    | '/customers/$customerId'
+    | '/customers/new'
+    | '/settings/menus'
+    | '/broadband'
+    | '/customers'
+    | '/broadband/orders/$orderId/activate'
+    | '/broadband/orders/$orderId'
   id:
     | '__root__'
     | '/'
@@ -72,6 +171,14 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/sign-up'
     | '/_authed/dashboard'
+    | '/_authed/broadband/new'
+    | '/_authed/customers/$customerId'
+    | '/_authed/customers/new'
+    | '/_authed/settings/menus'
+    | '/_authed/broadband/'
+    | '/_authed/customers/'
+    | '/_authed/broadband/orders/$orderId/activate'
+    | '/_authed/broadband/orders/$orderId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -118,15 +225,89 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedDashboardRouteImport
       parentRoute: typeof AuthedRoute
     }
+    '/_authed/broadband/': {
+      id: '/_authed/broadband/'
+      path: '/broadband'
+      fullPath: '/broadband/'
+      preLoaderRoute: typeof AuthedBroadbandIndexRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/broadband/new': {
+      id: '/_authed/broadband/new'
+      path: '/broadband/new'
+      fullPath: '/broadband/new'
+      preLoaderRoute: typeof AuthedBroadbandNewRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/customers/': {
+      id: '/_authed/customers/'
+      path: '/customers'
+      fullPath: '/customers/'
+      preLoaderRoute: typeof AuthedCustomersIndexRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/customers/$customerId': {
+      id: '/_authed/customers/$customerId'
+      path: '/customers/$customerId'
+      fullPath: '/customers/$customerId'
+      preLoaderRoute: typeof AuthedCustomersCustomerIdRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/customers/new': {
+      id: '/_authed/customers/new'
+      path: '/customers/new'
+      fullPath: '/customers/new'
+      preLoaderRoute: typeof AuthedCustomersNewRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/settings/menus': {
+      id: '/_authed/settings/menus'
+      path: '/settings/menus'
+      fullPath: '/settings/menus'
+      preLoaderRoute: typeof AuthedSettingsMenusRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/broadband/orders/$orderId/': {
+      id: '/_authed/broadband/orders/$orderId/'
+      path: '/broadband/orders/$orderId'
+      fullPath: '/broadband/orders/$orderId/'
+      preLoaderRoute: typeof AuthedBroadbandOrdersOrderIdIndexRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/broadband/orders/$orderId/activate': {
+      id: '/_authed/broadband/orders/$orderId/activate'
+      path: '/broadband/orders/$orderId/activate'
+      fullPath: '/broadband/orders/$orderId/activate'
+      preLoaderRoute: typeof AuthedBroadbandOrdersOrderIdActivateRouteImport
+      parentRoute: typeof AuthedRoute
+    }
   }
 }
 
 interface AuthedRouteChildren {
   AuthedDashboardRoute: typeof AuthedDashboardRoute
+  AuthedBroadbandNewRoute: typeof AuthedBroadbandNewRoute
+  AuthedCustomersCustomerIdRoute: typeof AuthedCustomersCustomerIdRoute
+  AuthedCustomersNewRoute: typeof AuthedCustomersNewRoute
+  AuthedSettingsMenusRoute: typeof AuthedSettingsMenusRoute
+  AuthedBroadbandIndexRoute: typeof AuthedBroadbandIndexRoute
+  AuthedCustomersIndexRoute: typeof AuthedCustomersIndexRoute
+  AuthedBroadbandOrdersOrderIdActivateRoute: typeof AuthedBroadbandOrdersOrderIdActivateRoute
+  AuthedBroadbandOrdersOrderIdIndexRoute: typeof AuthedBroadbandOrdersOrderIdIndexRoute
 }
 
 const AuthedRouteChildren: AuthedRouteChildren = {
   AuthedDashboardRoute: AuthedDashboardRoute,
+  AuthedBroadbandNewRoute: AuthedBroadbandNewRoute,
+  AuthedCustomersCustomerIdRoute: AuthedCustomersCustomerIdRoute,
+  AuthedCustomersNewRoute: AuthedCustomersNewRoute,
+  AuthedSettingsMenusRoute: AuthedSettingsMenusRoute,
+  AuthedBroadbandIndexRoute: AuthedBroadbandIndexRoute,
+  AuthedCustomersIndexRoute: AuthedCustomersIndexRoute,
+  AuthedBroadbandOrdersOrderIdActivateRoute:
+    AuthedBroadbandOrdersOrderIdActivateRoute,
+  AuthedBroadbandOrdersOrderIdIndexRoute:
+    AuthedBroadbandOrdersOrderIdIndexRoute,
 }
 
 const AuthedRouteWithChildren =

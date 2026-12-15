@@ -37,7 +37,7 @@ function openDatabase() {
   return db
 }
 
-const db = (globalForDb.__db ??= openDatabase())
+export const db = (globalForDb.__db ??= openDatabase())
 
 export function findUserByEmail(email: string) {
   return db

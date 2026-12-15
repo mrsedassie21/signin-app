@@ -1,31 +1,15 @@
-import { createMiddleware } from "@tanstack/react-start";
+import { createMiddleware } from '@tanstack/react-start'
 
-import { findUserById, toPublicUser } from "./db";
-import { getAppSession } from "./session";
+import { currentUser } from './current-user'
 
-export async function currentUser() {
-	const session = await getAppSession();
+export const authMiddleware = createMiddleware({ type: 'function' }).server(
+  async ({ next }) => {
+    const { session, user } = await currentUser()
 
-	if (!session.userId) {
-		return { session, user: null };
-	}
+    if (!user) {
+      throw new Error('Unauthorized')
+    }
 
-	const row = findUserById(session.userId);
-
-	if (!row) {
-		session.destroy();
-		return { session, user: null };
-	}
-
-	return { session, user: toPublicUser(row) };
-}
-
-export const authMiddleware = createMiddleware({ type: "function" }).server(async ({ next }) => {
-	const { session, user } = await currentUser();
-
-	if (!user) {
-		throw new Error("Unauthorized");
-	}
-
-	return next({ context: { user, signedInAt: session.signedInAt ?? null } });
-});
+    return next({ context: { user, signedInAt: session.signedInAt ?? null } })
+  },
+)
