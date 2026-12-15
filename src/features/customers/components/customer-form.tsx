@@ -5,6 +5,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { Mail, Phone, Plus, Star, Trash2 } from "lucide-react";
 import type { ChangeEvent, ComponentProps, ReactNode } from "react";
 
+import { DatePicker } from "#/components/date-picker";
 import { FormError } from "#/components/form-error";
 import { Button } from "#/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#/components/ui/card";
@@ -137,9 +138,24 @@ export function CustomerForm({ prefill }: { prefill: CustomerPrefill }) {
 							</div>
 							<div className="grid gap-6 sm:grid-cols-3">
 								<form.Field name="dateOfBirth">
-									{(field) => (
-										<TextInput field={field} label={labels.date} type="date" max={today()} />
-									)}
+									{(field) => {
+										const invalid = isInvalid(field.state.meta);
+
+										return (
+											<Field data-invalid={invalid}>
+												<Label field={field} label={labels.date} />
+												<DatePicker
+													id={field.name}
+													value={field.state.value}
+													onBlur={field.handleBlur}
+													onValueChange={field.handleChange}
+													invalid={invalid}
+													max={today()}
+												/>
+												<FieldError errors={field.state.meta.errors} />
+											</Field>
+										);
+									}}
 								</form.Field>
 								<form.Field name="idType">
 									{(field) => (

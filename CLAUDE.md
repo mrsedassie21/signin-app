@@ -60,4 +60,5 @@ Build every form with TanStack Form and the shadcn `Field` components. There is 
 - Components in `src/components/ui/` are shadcn on Base UI. Add new ones with `bunx --bun shadcn@latest add <name>`.
 - Do not edit `src/routeTree.gen.ts`. It is generated.
 - For any dropdown, use `OptionSelect` from `src/components/option-select.tsx`. It wraps the shadcn `Select`. Do not use `NativeSelect` or a plain `<select>`. Pass the choices as `options`, and pass `placeholder` when the field can be left empty.
+- For any date field, use `DatePicker` from `src/components/date-picker.tsx`. It opens the shadcn `Calendar` in a `Popover`. Do not use `<input type="date">`. The value is a `yyyy-MM-dd` string, and `min` and `max` limit the days that can be picked.
 - For any table of data, use `DataTable` from `src/components/data-table/data-table.tsx`. Do not build a table by hand with the plain `Table` component. Define columns with `createColumnHelper<DataTableFeatures, Row>()`, and add new table features in `data-table-features.ts`.
