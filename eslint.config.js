@@ -9,12 +9,6 @@ export default [
 	{
 		rules: {
 			"import/no-cycle": "off",
-			// These four still have open cases listed in TODO.md. Make each one an
-			// error once its cases are settled.
-			"jsx-a11y/click-events-have-key-events": "warn",
-			"jsx-a11y/no-autofocus": "warn",
-			"jsx-a11y/no-noninteractive-element-interactions": "warn",
-			"jsx-a11y/no-noninteractive-tabindex": "warn",
 			"import/order": "off",
 			"sort-imports": "off",
 			"@typescript-eslint/array-type": "off",
