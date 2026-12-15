@@ -1,5 +1,5 @@
 import { ROOT_ID } from "../types";
-import type { MenuItem, MenuNode } from "../types";
+import type { MenuItem, MenuLinkNode, MenuNode } from "../types";
 
 const bySortThenName = (a: MenuItem, b: MenuItem) =>
 	a.sort - b.sort || a.name.localeCompare(b.name);
@@ -92,8 +92,8 @@ export function filterTree(nodes: Array<MenuNode>, query: string): Array<MenuNod
 
 /** Every link in the tree, with the names of the menus above it. */
 export function listLinks(nodes: Array<MenuNode>, trail: Array<string> = []) {
-	return nodes.flatMap((node): Array<{ node: MenuNode; trail: Array<string> }> => [
-		...(node.url ? [{ node, trail }] : []),
+	return nodes.flatMap((node): Array<{ node: MenuLinkNode; trail: Array<string> }> => [
+		...(node.url ? [{ node: { ...node, url: node.url }, trail }] : []),
 		...listLinks(node.children, [...trail, node.name]),
 	]);
 }

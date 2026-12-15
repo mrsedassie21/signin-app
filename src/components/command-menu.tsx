@@ -138,7 +138,7 @@ export function CommandMenu({ nodes }: { nodes: Array<MenuNode> }) {
 									key={node.id}
 									value={[...trail, node.name].join(" ")}
 									keywords={node.description ? [node.description] : []}
-									onSelect={() => go(() => openUrl(node.url!))}
+									onSelect={() => go(() => openUrl(node.url))}
 								>
 									<MenuIcon name={node.icon} />
 									<span className="truncate">{node.name}</span>

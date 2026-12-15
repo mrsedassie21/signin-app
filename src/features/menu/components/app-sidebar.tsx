@@ -121,7 +121,7 @@ function SidebarBranch({ node, activeUrl, onNavigate }: { node: MenuNode } & Nav
 						<SidebarMenuSubItem key={link.id}>
 							<SidebarMenuSubButton
 								isActive={link.url === activeUrl}
-								render={<MenuLink url={link.url!} onClick={onNavigate} />}
+								render={<MenuLink url={link.url} onClick={onNavigate} />}
 							>
 								<span>{link.name}</span>
 							</SidebarMenuSubButton>
@@ -153,7 +153,7 @@ function SidebarFlyout({ node, activeUrl }: { node: MenuNode; activeUrl: string 
 								key={link.id}
 								render={
 									<MenuLink
-										url={link.url!}
+										url={link.url}
 										aria-current={link.url === activeUrl ? "page" : undefined}
 									/>
 								}

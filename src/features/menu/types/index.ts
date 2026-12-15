@@ -48,3 +48,5 @@ export type MenuItem = {
 };
 
 export type MenuNode = MenuItem & { children: Array<MenuNode> };
+
+export type MenuLinkNode = MenuNode & { url: string };

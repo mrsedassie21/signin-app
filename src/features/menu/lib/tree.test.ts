@@ -59,9 +59,10 @@ describe("navigableTree", () => {
 
 describe("tree helpers", () => {
 	test("descendantIds lists every level below a node", () => {
-		const tree = buildTree(items);
+		const node = findNode(buildTree(items), 4);
+		if (!node) throw new Error("Node 4 is missing from the tree.");
 
-		expect([...descendantIds(findNode(tree, 4)!)].toSorted()).toEqual([5, 6, 7]);
+		expect([...descendantIds(node)].toSorted()).toEqual([5, 6, 7]);
 	});
 
 	test("pathTo returns the trail from the top level", () => {

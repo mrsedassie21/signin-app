@@ -11,7 +11,7 @@ export function useActiveMenuUrl(nodes: Array<MenuNode>) {
 	let bestLength = -1;
 
 	for (const { node } of listLinks(nodes)) {
-		const [path = ""] = node.url!.split("?");
+		const [path = ""] = node.url.split("?");
 		const matches = pathname === path || pathname.startsWith(`${path}/`);
 
 		if (matches && path.length > bestLength) {
