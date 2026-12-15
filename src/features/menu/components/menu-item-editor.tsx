@@ -46,7 +46,7 @@ import {
 	InputGroupButton,
 	InputGroupInput,
 } from "#/components/ui/input-group";
-import { NativeSelect, NativeSelectOption } from "#/components/ui/native-select";
+import { OptionSelect } from "#/components/option-select";
 import { Spinner } from "#/components/ui/spinner";
 import { Switch } from "#/components/ui/switch";
 import { toast } from "#/components/ui/toast";
@@ -166,23 +166,20 @@ export function MenuItemEditor({
 							{(field) => (
 								<Field data-invalid={isInvalid(field.state.meta)}>
 									<FieldLabel htmlFor="menu-parent">Inside</FieldLabel>
-									<NativeSelect
+									<OptionSelect
 										id="menu-parent"
 										value={field.state.value}
 										onBlur={field.handleBlur}
-										onChange={(event) => field.handleChange(event.target.value)}
-										aria-invalid={isInvalid(field.state.meta)}
-										className="w-full"
-									>
-										<NativeSelectOption value={String(ROOT_ID)}>
-											Top level (menu bar)
-										</NativeSelectOption>
-										{parentChoices.map(({ node: choice, depth }) => (
-											<NativeSelectOption key={choice.id} value={String(choice.id)}>
-												{`${"   ".repeat(depth + 1)}${choice.name}`}
-											</NativeSelectOption>
-										))}
-									</NativeSelect>
+										onValueChange={field.handleChange}
+										invalid={isInvalid(field.state.meta)}
+										options={[
+											{ value: String(ROOT_ID), label: "Top level (menu bar)" },
+											...parentChoices.map(({ node: choice, depth }) => ({
+												value: String(choice.id),
+												label: `${"\u00a0\u00a0\u00a0".repeat(depth + 1)}${choice.name}`,
+											})),
+										]}
+									/>
 									<FieldError errors={field.state.meta.errors} />
 								</Field>
 							)}

@@ -19,7 +19,7 @@ import {
 } from "#/components/ui/field";
 import { Input } from "#/components/ui/input";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "#/components/ui/input-group";
-import { NativeSelect, NativeSelectOption } from "#/components/ui/native-select";
+import { OptionSelect } from "#/components/option-select";
 import { RadioGroup, RadioGroupItem } from "#/components/ui/radio-group";
 import { Spinner } from "#/components/ui/spinner";
 import { toast } from "#/components/ui/toast";
@@ -188,22 +188,17 @@ export function CustomerForm({ prefill }: { prefill: CustomerPrefill }) {
 													<form.Field name={`contacts[${index}].type`}>
 														{(field) => (
 															<div className="col-span-12 sm:col-span-3">
-																<NativeSelect
+																<OptionSelect
 																	aria-label={`Type of number ${index + 1}`}
 																	value={field.state.value}
-																	onChange={(event) =>
-																		field.handleChange(
-																			event.target.value as typeof field.state.value,
-																		)
+																	onValueChange={(value) =>
+																		field.handleChange(value as typeof field.state.value)
 																	}
-																	className="w-full"
-																>
-																	{CONTACT_TYPES.map((type) => (
-																		<NativeSelectOption key={type.value} value={type.value}>
-																			{type.label}
-																		</NativeSelectOption>
-																	))}
-																</NativeSelect>
+																	options={CONTACT_TYPES.map((type) => ({
+																		value: type.value,
+																		label: type.label,
+																	}))}
+																/>
 															</div>
 														)}
 													</form.Field>
@@ -572,23 +567,17 @@ function SelectInput({
 	return (
 		<Field data-invalid={invalid}>
 			<Label field={field} label={label} />
-			<NativeSelect
+			<OptionSelect
 				id={field.name}
 				name={field.name}
 				value={field.state.value as string}
 				onBlur={field.handleBlur}
-				onChange={(event) => field.handleChange(event.target.value)}
-				aria-invalid={invalid}
+				onValueChange={field.handleChange}
+				invalid={invalid}
 				disabled={disabled}
-				className="w-full"
-			>
-				<NativeSelectOption value="">{placeholder}</NativeSelectOption>
-				{choices.map((choice) => (
-					<NativeSelectOption key={choice.value} value={choice.value}>
-						{choice.label}
-					</NativeSelectOption>
-				))}
-			</NativeSelect>
+				placeholder={placeholder}
+				options={choices.map((choice) => ({ value: choice.value, label: choice.label }))}
+			/>
 			<FieldError errors={field.state.meta.errors} />
 		</Field>
 	);
