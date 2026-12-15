@@ -4,12 +4,14 @@ import { currentUser } from './current-user'
 
 export const authMiddleware = createMiddleware({ type: 'function' }).server(
   async ({ next }) => {
-    const { session, user } = await currentUser()
+    const { session, user, sessionId } = await currentUser()
 
     if (!user) {
       throw new Error('Unauthorized')
     }
 
-    return next({ context: { user, signedInAt: session.signedInAt ?? null } })
+    return next({
+      context: { user, sessionId, signedInAt: session.signedInAt ?? null },
+    })
   },
 )

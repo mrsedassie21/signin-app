@@ -5,6 +5,7 @@ import { env } from '#/env'
 
 export type SessionData = {
   userId?: number
+  sessionToken?: string
   signedInAt?: string
 }
 

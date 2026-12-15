@@ -1,9 +1,18 @@
 import { createServerFn } from '@tanstack/react-start'
+import {
+  getRequestHeader,
+  getRequestIP,
+} from '@tanstack/react-start/server'
 import { z } from 'zod'
 import { createUser, findUserByEmail, toPublicUser } from './db'
 import { currentUser } from './current-user'
 import { authMiddleware } from './middleware'
 import { getAppSession, SESSION_TTL_SECONDS } from './session'
+import {
+  createSession,
+  deleteSessionByToken,
+  pruneSessions,
+} from './sessions-db'
 
 const signInSchema = z.object({
   email: z.email('Enter a valid email address.').trim().toLowerCase(),
@@ -34,8 +43,20 @@ function validateWith<T>(schema: z.ZodType<T>) {
 let dummyHash: Promise<string> | undefined
 
 async function startSession(userId: number) {
+  pruneSessions(SESSION_TTL_SECONDS)
+
   const session = await getAppSession()
+
+  if (session.sessionToken) {
+    deleteSessionByToken(session.sessionToken)
+  }
+
   session.userId = userId
+  session.sessionToken = createSession(
+    userId,
+    getRequestHeader('user-agent') ?? null,
+    getRequestIP() ?? null,
+  )
   session.signedInAt = new Date().toISOString()
   await session.save()
 }
@@ -95,6 +116,11 @@ export const signUpFn = createServerFn({ method: 'POST' })
 export const signOutFn = createServerFn({ method: 'POST' }).handler(
   async () => {
     const session = await getAppSession()
+
+    if (session.sessionToken) {
+      deleteSessionByToken(session.sessionToken)
+    }
+
     session.destroy()
   },
 )
