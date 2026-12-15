@@ -1,4 +1,4 @@
-import { BellRing } from "lucide-react";
+import { BellRing, Monitor, Moon, PanelLeft, PanelTop, Sun } from "lucide-react";
 
 import { Button } from "#/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#/components/ui/card";
@@ -8,17 +8,56 @@ import { ToggleGroup, ToggleGroupItem } from "#/components/ui/toggle-group";
 import { useMenuLayout } from "#/hooks/use-menu-layout";
 import { useAccent, useTheme } from "#/hooks/use-theme";
 import { useToastStyle } from "#/hooks/use-toast-style";
-import { MENU_LAYOUTS } from "#/lib/menu-layout";
 import type { MenuLayout } from "#/lib/menu-layout";
-import { ACCENTS, THEMES } from "#/lib/theme";
+import { ACCENTS } from "#/lib/theme";
 import type { Theme } from "#/lib/theme";
 import { TOAST_STYLES } from "#/lib/toast-style";
 import type { ToastStyle } from "#/lib/toast-style";
 
-const MENU_LABELS: Record<MenuLayout, string> = {
-	top: "Top bar",
-	left: "Sidebar",
-};
+import { ChoiceCards, LayoutPreview, ThemePreview } from "./choice-cards";
+import type { Choice } from "./choice-cards";
+
+const MODE_CHOICES: Array<Choice<Theme>> = [
+	{
+		value: "light",
+		label: "Light",
+		hint: "Dark text on a light background.",
+		icon: Sun,
+		preview: <ThemePreview theme="light" />,
+	},
+	{
+		value: "dark",
+		label: "Dark",
+		hint: "Easier on the eyes at night.",
+		icon: Moon,
+		preview: <ThemePreview theme="dark" />,
+	},
+	{
+		value: "system",
+		label: "System",
+		hint: "Follow this computer's setting.",
+		icon: Monitor,
+		preview: <ThemePreview theme="system" />,
+	},
+];
+
+const MENU_CHOICES: Array<Choice<MenuLayout>> = [
+	{
+		value: "top",
+		label: "Top bar",
+		hint: "Menus across the top, opening as panels.",
+		icon: PanelTop,
+		preview: <LayoutPreview layout="top" />,
+	},
+	{
+		value: "left",
+		label: "Sidebar",
+		hint: "Menus down the left side. Collapse it to icons with Ctrl+B.",
+		icon: PanelLeft,
+		preview: <LayoutPreview layout="left" />,
+	},
+];
+
 const TOAST_LABELS: Record<ToastStyle, string> = { classic: "Classic", rich: "Rich colors" };
 
 export function AppearanceCard() {
@@ -71,35 +110,23 @@ export function AppearanceCard() {
 						</Field>
 						<Field>
 							<FieldTitle>Mode</FieldTitle>
-							<ToggleGroup
-								aria-label="Mode"
-								variant="outline"
-								spacing={0}
-								value={[theme]}
-								onValueChange={([next]) => next && setTheme(next as Theme)}
-							>
-								{THEMES.map((mode) => (
-									<ToggleGroupItem key={mode} value={mode}>
-										<span className="capitalize">{mode}</span>
-									</ToggleGroupItem>
-								))}
-							</ToggleGroup>
+							<ChoiceCards
+								name="mode"
+								label="Mode"
+								value={theme}
+								onValueChange={setTheme}
+								choices={MODE_CHOICES}
+							/>
 						</Field>
 						<Field>
 							<FieldTitle>Menu</FieldTitle>
-							<ToggleGroup
-								aria-label="Menu position"
-								variant="outline"
-								spacing={0}
-								value={[menuLayout]}
-								onValueChange={([next]) => next && setMenuLayout(next as MenuLayout)}
-							>
-								{MENU_LAYOUTS.map((layout) => (
-									<ToggleGroupItem key={layout} value={layout}>
-										{MENU_LABELS[layout]}
-									</ToggleGroupItem>
-								))}
-							</ToggleGroup>
+							<ChoiceCards
+								name="menu-layout"
+								label="Menu position"
+								value={menuLayout}
+								onValueChange={setMenuLayout}
+								choices={MENU_CHOICES}
+							/>
 						</Field>
 						<Field>
 							<FieldTitle>Toasts</FieldTitle>
