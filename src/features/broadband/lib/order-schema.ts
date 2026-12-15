@@ -150,7 +150,7 @@ export const activateSchema = z
 	})
 	.refine((value) => value.password === value.confirmPassword, {
 		path: ["confirmPassword"],
-		message: "The passwords do not match.",
+		error: "The passwords do not match.",
 	});
 
 export type ActivateFormValues = z.input<typeof activateSchema>;

@@ -1,4 +1,4 @@
-import { useForm, useStore } from "@tanstack/react-form";
+import { useForm, useSelector } from "@tanstack/react-form";
 import type { AnyFieldApi } from "@tanstack/react-form";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
@@ -63,9 +63,9 @@ export function CustomerForm({ prefill }: { prefill: CustomerPrefill }) {
 		},
 	});
 
-	const customerType = useStore(form.store, (state) => state.values.customerType);
-	const districtId = useStore(form.store, (state) => state.values.districtId);
-	const isSubmitting = useStore(form.store, (state) => state.isSubmitting);
+	const customerType = useSelector(form.store, (state) => state.values.customerType);
+	const districtId = useSelector(form.store, (state) => state.values.districtId);
+	const isSubmitting = useSelector(form.store, (state) => state.isSubmitting);
 
 	const isPerson = customerType === PERSON;
 	const labels = nameLabels(customerType);

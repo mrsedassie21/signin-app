@@ -1,4 +1,4 @@
-import { useForm, useStore } from "@tanstack/react-form";
+import { useForm, useSelector } from "@tanstack/react-form";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { Loader2 } from "lucide-react";
@@ -87,8 +87,8 @@ export function OrderForm({ customer }: { customer: Customer }) {
 		},
 	});
 
-	const values = useStore(form.store, (state) => state.values);
-	const isSubmitting = useStore(form.store, (state) => state.isSubmitting);
+	const values = useSelector(form.store, (state) => state.values);
+	const isSubmitting = useSelector(form.store, (state) => state.isSubmitting);
 
 	const accountTypeId = toId(values.accountTypeId);
 	const isStaff = accountTypeId === ACCOUNT_TYPE.staff;

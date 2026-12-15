@@ -1,4 +1,4 @@
-import { useForm, useStore } from "@tanstack/react-form";
+import { useForm, useSelector } from "@tanstack/react-form";
 import { ChevronDown, Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
@@ -68,7 +68,7 @@ export function CustomerSearchForm({
 		onSubmit: ({ value }) => onSearch(toSearchParams(value)),
 	});
 
-	const values = useStore(form.store, (state) => state.values);
+	const values = useSelector(form.store, (state) => state.values);
 	const activeFields = FIELD_KEYS.filter((key) => values[key].trim()).length;
 
 	useEffect(() => {

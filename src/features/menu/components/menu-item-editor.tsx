@@ -1,4 +1,4 @@
-import { useForm, useStore } from "@tanstack/react-form";
+import { useForm, useSelector } from "@tanstack/react-form";
 import { ChevronDown, Link2, Trash2, TriangleAlert } from "lucide-react";
 import { Fragment } from "react";
 
@@ -108,8 +108,8 @@ export function MenuItemEditor({
 		},
 	});
 
-	const url = useStore(form.store, (state) => state.values.url.trim());
-	const isSubmitting = useStore(form.store, (state) => state.isSubmitting);
+	const url = useSelector(form.store, (state) => state.values.url.trim());
+	const isSubmitting = useSelector(form.store, (state) => state.isSubmitting);
 	const unknownPage = url.startsWith("/") && !exists(url);
 	const error = (item ? updateItem.error : createItem.error)?.message ?? null;
 
