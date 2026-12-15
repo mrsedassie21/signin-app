@@ -8,6 +8,10 @@ TanStack Start app with email and password sign-in. It runs on Bun only, because
 - `bun run build` builds for production
 - `bun run typecheck` runs `tsc --noEmit`
 - `bun run lint` runs Oxlint, then ESLint
+- `bun test` runs the tests
+- `bun run release:local` builds one executable for this machine into `release/`, after lint, typecheck and tests pass
+- `bun run release:docker` runs the whole snapshot release inside Docker, for a machine without GoReleaser
+- `docker compose --profile dev up --build` runs the dev server in Docker, and `--profile prod` runs the compiled app
 - `bun run format` formats with Prettier
 - `bun run check` checks formatting without writing
 
@@ -59,6 +63,9 @@ Build every form with TanStack Form and the shadcn `Field` components. There is 
 - Use Bun for installs and scripts, not npm or pnpm.
 - Do not use the `any` type. Lint fails on it. Use `unknown` or a real type.
 - Reading `list[0]` or `map[key]` gives `T | undefined`. Handle the missing case.
+- Do not use `!` to tell TypeScript a value is there. Check it, or wrap a database row in `required` from `src/server/row.ts`.
+- Do not pass an async function straight to `onClick` or `onSubmit`. Call it as `() => void run()`.
+- Do not call anything marked deprecated. Use what its note points to.
 - Leave an optional field out instead of setting it to `undefined`. A type that must accept both is written `field?: T | undefined`.
 - Components in `src/components/ui/` are shadcn on Base UI. Add new ones with `bunx --bun shadcn@latest add <name>`.
 - Do not edit `src/routeTree.gen.ts`. It is generated.
