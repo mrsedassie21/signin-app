@@ -2,16 +2,15 @@
 
 import * as React from "react"
 import { cn } from "cn"
-import {
-  DayPicker,
-  getDefaultClassNames,
-  useDayPicker,
-  type DayButton,
-  type Locale,
-} from "react-day-picker"
+import { DayPicker, getDefaultClassNames, useDayPicker } from "react-day-picker"
+import type { DayButton, Locale } from "react-day-picker"
 
 import { Button, buttonVariants } from "#/components/ui/button.tsx"
-import { ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon } from "lucide-react"
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ChevronDownIcon,
+} from "lucide-react"
 
 function Calendar({
   className,
