@@ -1,7 +1,8 @@
 import { Link, createFileRoute, redirect, useRouter } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { Loader2 } from 'lucide-react'
-import { useState, type SubmitEvent } from 'react'
+import { useState } from 'react'
+import type { SubmitEvent } from 'react'
 import { z } from 'zod'
 
 import { AuthShell } from '#/components/auth-shell'
@@ -69,7 +70,7 @@ function SignInPage() {
         </p>
       }
     >
-      <form onSubmit={handleSubmit} className="grid gap-4">
+      <form onSubmit={(event) => void handleSubmit(event)} className="grid gap-4">
         <FormError message={error} />
         <div className="grid gap-2">
           <Label htmlFor="email">Email</Label>
