@@ -137,7 +137,7 @@ export function CommandMenu({ nodes }: { nodes: Array<MenuNode> }) {
 								<CommandItem
 									key={node.id}
 									value={[...trail, node.name].join(" ")}
-									keywords={node.description ? [node.description] : undefined}
+									keywords={node.description ? [node.description] : []}
 									onSelect={() => go(() => openUrl(node.url!))}
 								>
 									<MenuIcon name={node.icon} />

@@ -13,7 +13,11 @@ export const SESSION_TTL_SECONDS = 7 * 24 * 60 * 60
 
 export function getAppSession() {
   return getIronSession<SessionData>(
-    { read: getCookie, write: setCookie },
+    {
+      read: getCookie,
+      write: (name, value, options) =>
+        setCookie(name, value, options as Parameters<typeof setCookie>[2]),
+    },
     {
       cookieName: 'signin_app_session',
       password: env.SESSION_SECRET,

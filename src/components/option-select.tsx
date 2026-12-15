@@ -20,7 +20,7 @@ type OptionSelectProps = {
 	id?: string;
 	name?: string;
 	invalid?: boolean;
-	disabled?: boolean;
+	disabled?: boolean | undefined;
 	"aria-label"?: string;
 };
 

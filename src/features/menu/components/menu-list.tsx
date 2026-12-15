@@ -8,7 +8,7 @@ export function MenuList({
 	onNavigate,
 }: {
 	nodes: Array<MenuNode>;
-	onNavigate?: () => void;
+	onNavigate?: (() => void) | undefined;
 }) {
 	const activeUrl = useActiveMenuUrl(nodes);
 
@@ -28,7 +28,7 @@ function MenuGroup({
 }: {
 	node: MenuNode;
 	activeUrl: string | null;
-	onNavigate?: () => void;
+	onNavigate?: (() => void) | undefined;
 }) {
 	return (
 		<div className="grid gap-1">
@@ -66,7 +66,7 @@ function MenuListLink({
 }: {
 	node: MenuNode;
 	active: boolean;
-	onNavigate?: () => void;
+	onNavigate?: (() => void) | undefined;
 }) {
 	if (!node.url) return null;
 

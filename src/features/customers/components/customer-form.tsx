@@ -516,7 +516,7 @@ function Label({
 }: {
 	field: AnyFieldApi;
 	label: string;
-	optional?: boolean;
+	optional?: boolean | undefined;
 }) {
 	return (
 		<FieldLabel htmlFor={field.name}>
@@ -535,7 +535,7 @@ function TextInput({
 }: {
 	field: AnyFieldApi;
 	label: string;
-	optional?: boolean;
+	optional?: boolean | undefined;
 	icon?: ReactNode;
 } & ComponentProps<"input">) {
 	const invalid = isInvalid(field.state.meta);

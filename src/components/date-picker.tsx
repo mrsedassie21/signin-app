@@ -49,6 +49,7 @@ export function DatePicker({
 	const selected = toDate(value);
 	const earliest = parseISO(min);
 	const latest = max ? parseISO(max) : undefined;
+	const shownMonth = selected ?? latest;
 
 	return (
 		<Popover
@@ -84,9 +85,9 @@ export function DatePicker({
 					mode="single"
 					captionLayout="dropdown"
 					selected={selected}
-					defaultMonth={selected ?? latest}
+					{...(shownMonth && { defaultMonth: shownMonth })}
 					startMonth={earliest}
-					endMonth={latest}
+					{...(latest && { endMonth: latest })}
 					components={{ Dropdown: CalendarDropdown }}
 					disabled={latest ? { before: earliest, after: latest } : { before: earliest }}
 					onSelect={(date) => {

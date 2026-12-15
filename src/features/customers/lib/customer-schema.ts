@@ -165,10 +165,10 @@ export const customerSchema = z
 export type CustomerFormValues = z.infer<typeof customerSchema>;
 
 export type CustomerPrefill = {
-	firstName?: string;
-	middleName?: string;
-	lastName?: string;
-	contact?: string;
+	firstName?: string | undefined;
+	middleName?: string | undefined;
+	lastName?: string | undefined;
+	contact?: string | undefined;
 };
 
 export function emptyContact(primary = false): ContactValues {
