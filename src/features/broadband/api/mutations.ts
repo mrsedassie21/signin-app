@@ -3,8 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 
 import { activateOrderFn, cancelOrderFn, createOrderFn, payOrderFn } from "#/server/broadband";
 
-import type { OrderFormValues } from "../lib/order-schema";
-import type { ActivateFormValues } from "../lib/order-schema";
+import type { ActivateFormValues, OrderFormValues } from "../lib/order-schema";
 import { broadbandKeys } from "./keys";
 
 function useInvalidateOrders() {
