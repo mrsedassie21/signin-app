@@ -1,11 +1,9 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, Outlet, createFileRoute, redirect, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { LogOut, Settings } from "lucide-react";
+import { LogOut, Zap } from "lucide-react";
 import { useState } from "react";
-import type { ReactNode } from "react";
 
-import { BrandMark, BrandName } from "#/components/brand";
 import { CommandMenu } from "#/components/command-menu";
 import { ThemeToggle } from "#/components/theme-toggle";
 import { Avatar, AvatarFallback } from "#/components/ui/avatar";
@@ -19,18 +17,11 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "#/components/ui/dropdown-menu";
-import { Separator } from "#/components/ui/separator";
-import { SidebarInset, SidebarProvider, SidebarTrigger } from "#/components/ui/sidebar";
 import { initials } from "#/features/customers/lib/format";
 import { menuQueries } from "#/features/menu/api/queries";
 import { AppMenuBar } from "#/features/menu/components/app-menu-bar";
-import { AppSidebar } from "#/features/menu/components/app-sidebar";
 import { MobileMenu } from "#/features/menu/components/mobile-menu";
 import { buildTree, navigableTree } from "#/features/menu/lib/tree";
-import type { MenuNode } from "#/features/menu/types";
-import { useUpdateSettings } from "#/features/settings/api/mutations";
-import { settingsQueries } from "#/features/settings/api/queries";
-import { useSyncTheme } from "#/features/settings/hooks/use-sync-theme";
 import { signOutFn } from "#/server/auth";
 
 export const Route = createFileRoute("/_authed")({
@@ -41,50 +32,15 @@ export const Route = createFileRoute("/_authed")({
 
 		return { user: context.user };
 	},
-	loader: ({ context }) =>
-		Promise.all([
-			context.queryClient.ensureQueryData(menuQueries.items()),
-			context.queryClient.ensureQueryData(settingsQueries.user(context.user.id)),
-		]),
+	loader: ({ context }) => context.queryClient.ensureQueryData(menuQueries.items()),
 	component: AuthedLayout,
 });
-
-type LayoutProps = { nodes: Array<MenuNode>; actions: ReactNode };
 
 function AuthedLayout() {
 	const { user } = Route.useRouteContext();
 	const { data: items } = useSuspenseQuery(menuQueries.items());
-	const { data: settings } = useSuspenseQuery(settingsQueries.user(user.id));
-	const updateSettings = useUpdateSettings(user.id);
 	const nodes = navigableTree(buildTree(items));
 
-	useSyncTheme(settings.theme, (theme) => updateSettings.mutate({ theme }));
-
-	const actions = (
-		<div className="flex items-center gap-1">
-			<ThemeToggle
-				value={settings.theme ?? undefined}
-				onValueChange={(theme) => updateSettings.mutate({ theme })}
-			/>
-			<UserMenu name={user.name} email={user.email} />
-		</div>
-	);
-
-	if (settings.menuLayout === "vertical") {
-		return (
-			<VerticalLayout
-				nodes={nodes}
-				actions={actions}
-				collapsed={settings.sidebarCollapsed}
-				onCollapsedChange={(sidebarCollapsed) => updateSettings.mutate({ sidebarCollapsed })}
-			/>
-		);
-	}
-
-	return <HorizontalLayout nodes={nodes} actions={actions} />;
-}
-
-function HorizontalLayout({ nodes, actions }: LayoutProps) {
 	return (
 		<div className="min-h-screen bg-muted/40">
 			<header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur print:hidden">
@@ -92,16 +48,21 @@ function HorizontalLayout({ nodes, actions }: LayoutProps) {
 					<div className="lg:hidden">
 						<MobileMenu nodes={nodes} />
 					</div>
-					<Link to="/dashboard" className="flex shrink-0 items-center gap-2">
-						<BrandMark />
+					<Link to="/dashboard" className="flex shrink-0 items-center gap-2 font-semibold">
+						<span className="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+							<Zap className="size-4" />
+						</span>
 						<span className="hidden sm:inline">
-							<BrandName />
+							Smart <span className="text-muted-foreground">WebTool</span>
 						</span>
 					</Link>
 					<div className="flex flex-1 justify-center">
 						<CommandMenu nodes={nodes} />
 					</div>
-					{actions}
+					<div className="flex items-center gap-1">
+						<ThemeToggle />
+						<UserMenu name={user.name} email={user.email} />
+					</div>
 				</div>
 				<nav aria-label="Main" className="hidden border-t lg:block">
 					<div className="mx-auto flex max-w-7xl items-center px-4 py-1 sm:px-6">
@@ -113,36 +74,6 @@ function HorizontalLayout({ nodes, actions }: LayoutProps) {
 				<Outlet />
 			</main>
 		</div>
-	);
-}
-
-function VerticalLayout({
-	nodes,
-	actions,
-	collapsed,
-	onCollapsedChange,
-}: LayoutProps & { collapsed: boolean; onCollapsedChange: (collapsed: boolean) => void }) {
-	return (
-		<SidebarProvider open={!collapsed} onOpenChange={(open) => onCollapsedChange(!open)}>
-			<div className="contents print:hidden">
-				<AppSidebar nodes={nodes} />
-			</div>
-			<SidebarInset className="min-w-0">
-				<div className="flex flex-1 flex-col bg-muted/40">
-					<header className="sticky top-0 z-40 flex h-14 items-center gap-3 border-b bg-background/95 px-4 backdrop-blur sm:px-6 print:hidden">
-						<SidebarTrigger aria-label="Show or hide the menu (Ctrl+B)" />
-						<Separator orientation="vertical" className="my-auto h-5" />
-						<div className="flex flex-1 justify-center">
-							<CommandMenu nodes={nodes} />
-						</div>
-						{actions}
-					</header>
-					<div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-						<Outlet />
-					</div>
-				</div>
-			</SidebarInset>
-		</SidebarProvider>
 	);
 }
 
@@ -173,11 +104,6 @@ function UserMenu({ name, email }: { name: string; email: string }) {
 						<span className="block truncate">{email}</span>
 					</DropdownMenuLabel>
 				</DropdownMenuGroup>
-				<DropdownMenuSeparator />
-				<DropdownMenuItem render={<Link to="/settings" />}>
-					<Settings />
-					Settings
-				</DropdownMenuItem>
 				<DropdownMenuSeparator />
 				<DropdownMenuItem onClick={handleSignOut} disabled={pending}>
 					<LogOut />

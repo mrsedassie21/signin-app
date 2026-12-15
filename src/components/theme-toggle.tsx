@@ -18,19 +18,8 @@ const OPTIONS: Array<{ value: Theme; label: string; icon: typeof Sun }> = [
 	{ value: "system", label: "System", icon: Monitor },
 ];
 
-/** Pass `value` and `onValueChange` to keep the theme somewhere other than this browser. */
-export function ThemeToggle({
-	className,
-	value: chosen,
-	onValueChange,
-}: {
-	className?: string;
-	value?: Theme;
-	onValueChange?: (theme: Theme) => void;
-}) {
-	const local = useTheme();
-	const theme = chosen ?? local.theme;
-	const setTheme = onValueChange ?? local.setTheme;
+export function ThemeToggle({ className }: { className?: string }) {
+	const { theme, setTheme } = useTheme();
 
 	return (
 		<DropdownMenu>
