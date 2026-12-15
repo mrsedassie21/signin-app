@@ -57,6 +57,9 @@ Build every form with TanStack Form and the shadcn `Field` components. There is 
 
 - After making changes, run `bun run lint` and fix all errors.
 - Use Bun for installs and scripts, not npm or pnpm.
+- Do not use the `any` type. Lint fails on it. Use `unknown` or a real type.
+- Reading `list[0]` or `map[key]` gives `T | undefined`. Handle the missing case.
+- Leave an optional field out instead of setting it to `undefined`. A type that must accept both is written `field?: T | undefined`.
 - Components in `src/components/ui/` are shadcn on Base UI. Add new ones with `bunx --bun shadcn@latest add <name>`.
 - Do not edit `src/routeTree.gen.ts`. It is generated.
 - For any dropdown, use `OptionSelect` from `src/components/option-select.tsx`. It wraps the shadcn `Select`. Do not use `NativeSelect` or a plain `<select>`. Pass the choices as `options`, and pass `placeholder` when the field can be left empty.

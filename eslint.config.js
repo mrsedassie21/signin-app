@@ -10,6 +10,7 @@ export default [
 			"import/order": "off",
 			"sort-imports": "off",
 			"@typescript-eslint/array-type": "off",
+			"@typescript-eslint/no-explicit-any": "error",
 			"@typescript-eslint/require-await": "off",
 			"pnpm/json-enforce-catalog": "off",
 		},
