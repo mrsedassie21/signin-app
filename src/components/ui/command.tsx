@@ -1,4 +1,4 @@
-import * as React from "react"
+import type * as React from "react"
 import { Command as CommandPrimitive } from "cmdk"
 import { cn } from "cn"
 
@@ -9,10 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "#/components/ui/dialog.tsx"
-import {
-  InputGroup,
-  InputGroupAddon,
-} from "#/components/ui/input-group.tsx"
+import { InputGroup, InputGroupAddon } from "#/components/ui/input-group.tsx"
 import { SearchIcon, CheckIcon } from "lucide-react"
 
 function Command({

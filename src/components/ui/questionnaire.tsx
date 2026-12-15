@@ -1,10 +1,13 @@
 "use client"
 
-import * as React from "react"
-import { Questionnaire as QuestionnairePrimitive } from "@shadcn/react/questionnaire"
+import type * as React from "react"
+import {
+  Questionnaire as QuestionnairePrimitive,
+} from "@shadcn/react/questionnaire"
 import { cn } from "cn"
 
-import { buttonVariants, type Button } from "#/components/ui/button.tsx"
+import { buttonVariants } from "#/components/ui/button.tsx"
+import type { Button } from "#/components/ui/button.tsx"
 import { CheckIcon } from "lucide-react"
 
 function Questionnaire({

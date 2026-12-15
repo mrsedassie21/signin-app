@@ -1,13 +1,24 @@
 "use client"
 
-import * as React from "react"
+import type * as React from "react"
 import { Toast as ToastPrimitive } from "@base-ui/react/toast"
 import { cn } from "cn"
 
 import { Button } from "#/components/ui/button.tsx"
-import { PILL_TIMEOUT_MS, PILL_TOAST_ID, PillToastViewport } from "#/components/ui/toast-pill.tsx"
+import {
+  PILL_TIMEOUT_MS,
+  PILL_TOAST_ID,
+  PillToastViewport,
+} from "#/components/ui/toast-pill.tsx"
 import { useToastStyle } from "#/hooks/use-toast-style.ts"
-import { XIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
+import {
+  XIcon,
+  CircleCheckIcon,
+  InfoIcon,
+  TriangleAlertIcon,
+  OctagonXIcon,
+  Loader2Icon,
+} from "lucide-react"
 
 const toastManager = ToastPrimitive.createToastManager()
 
