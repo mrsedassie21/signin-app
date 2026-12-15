@@ -13,6 +13,10 @@
 /* `.light` lets a preview show the light theme inside a dark page. */
 :root,
 .light {
+  /* A pair of switches. `initial` makes var(--theme-light, x) fall back to x,
+     and the empty one gives nothing, so one value can hold both themes. */
+  --theme-light: initial;
+  --theme-dark: ;
   --background: oklch(0.965 0.007 242);
   --foreground: oklch(0.22 0.012 242);
   --card: oklch(0.985 0.004 242);
@@ -49,6 +53,8 @@
 }
 
 .dark {
+  --theme-light: ;
+  --theme-dark: initial;
   --background: oklch(0.148 0.004 228.8);
   --foreground: oklch(0.987 0.002 197.1);
   --card: oklch(0.218 0.008 223.9);
