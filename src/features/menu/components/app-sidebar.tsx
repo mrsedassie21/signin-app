@@ -3,6 +3,14 @@ import type { ReactNode } from "react";
 
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "#/components/ui/collapsible";
 import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuGroup,
+	DropdownMenuItem,
+	DropdownMenuLabel,
+	DropdownMenuTrigger,
+} from "#/components/ui/dropdown-menu";
+import {
 	Sidebar,
 	SidebarContent,
 	SidebarFooter,
@@ -16,6 +24,7 @@ import {
 	SidebarMenuSubButton,
 	SidebarMenuSubItem,
 	SidebarRail,
+	useSidebar,
 } from "#/components/ui/sidebar";
 
 import { containsUrl, useActiveMenuUrl } from "../hooks/use-active-menu-url";
@@ -23,6 +32,8 @@ import { listLinks } from "../lib/tree";
 import type { MenuNode } from "../types";
 import { MenuIcon } from "./menu-icon";
 import { MenuLink } from "./menu-link";
+
+type NavProps = { activeUrl: string | null; onNavigate: () => void };
 
 export function AppSidebar({
 	nodes,
@@ -34,6 +45,9 @@ export function AppSidebar({
 	footer: ReactNode;
 }) {
 	const activeUrl = useActiveMenuUrl(nodes);
+	const { isMobile, state, setOpenMobile } = useSidebar();
+	const iconsOnly = state === "collapsed" && !isMobile;
+	const nav = { activeUrl, onNavigate: () => setOpenMobile(false) };
 	const pages = nodes.filter((node) => node.children.length === 0);
 	const sections = nodes.filter((node) => node.children.length > 0);
 
@@ -45,7 +59,7 @@ export function AppSidebar({
 					<SidebarGroup>
 						<SidebarMenu>
 							{pages.map((page) => (
-								<SidebarPage key={page.id} node={page} activeUrl={activeUrl} />
+								<SidebarPage key={page.id} node={page} {...nav} />
 							))}
 						</SidebarMenu>
 					</SidebarGroup>
@@ -54,14 +68,14 @@ export function AppSidebar({
 					<SidebarGroup key={section.id}>
 						<SidebarGroupLabel>{section.name}</SidebarGroupLabel>
 						<SidebarMenu>
-							{section.url && (
-								<SidebarPage node={{ ...section, children: [] }} activeUrl={activeUrl} />
-							)}
+							{section.url && <SidebarPage node={{ ...section, children: [] }} {...nav} />}
 							{section.children.map((child) =>
-								child.children.length > 0 ? (
-									<SidebarBranch key={child.id} node={child} activeUrl={activeUrl} />
+								child.children.length === 0 ? (
+									<SidebarPage key={child.id} node={child} {...nav} />
+								) : iconsOnly ? (
+									<SidebarFlyout key={child.id} node={child} activeUrl={activeUrl} />
 								) : (
-									<SidebarPage key={child.id} node={child} activeUrl={activeUrl} />
+									<SidebarBranch key={child.id} node={child} {...nav} />
 								),
 							)}
 						</SidebarMenu>
@@ -74,7 +88,7 @@ export function AppSidebar({
 	);
 }
 
-function SidebarPage({ node, activeUrl }: { node: MenuNode; activeUrl: string | null }) {
+function SidebarPage({ node, activeUrl, onNavigate }: { node: MenuNode } & NavProps) {
 	if (!node.url) return null;
 
 	return (
@@ -82,7 +96,7 @@ function SidebarPage({ node, activeUrl }: { node: MenuNode; activeUrl: string | 
 			<SidebarMenuButton
 				tooltip={node.name}
 				isActive={node.url === activeUrl}
-				render={<MenuLink url={node.url} />}
+				render={<MenuLink url={node.url} onClick={onNavigate} />}
 			>
 				<MenuIcon name={node.icon} />
 				<span>{node.name}</span>
@@ -91,7 +105,7 @@ function SidebarPage({ node, activeUrl }: { node: MenuNode; activeUrl: string | 
 	);
 }
 
-function SidebarBranch({ node, activeUrl }: { node: MenuNode; activeUrl: string | null }) {
+function SidebarBranch({ node, activeUrl, onNavigate }: { node: MenuNode } & NavProps) {
 	const active = containsUrl(node, activeUrl);
 
 	return (
@@ -107,7 +121,7 @@ function SidebarBranch({ node, activeUrl }: { node: MenuNode; activeUrl: string 
 						<SidebarMenuSubItem key={link.id}>
 							<SidebarMenuSubButton
 								isActive={link.url === activeUrl}
-								render={<MenuLink url={link.url!} />}
+								render={<MenuLink url={link.url!} onClick={onNavigate} />}
 							>
 								<span>{link.name}</span>
 							</SidebarMenuSubButton>
@@ -116,5 +130,41 @@ function SidebarBranch({ node, activeUrl }: { node: MenuNode; activeUrl: string 
 				</SidebarMenuSub>
 			</CollapsibleContent>
 		</Collapsible>
+	);
+}
+
+function SidebarFlyout({ node, activeUrl }: { node: MenuNode; activeUrl: string | null }) {
+	return (
+		<SidebarMenuItem>
+			<DropdownMenu>
+				<DropdownMenuTrigger
+					render={
+						<SidebarMenuButton isActive={containsUrl(node, activeUrl)} aria-label={node.name} />
+					}
+				>
+					<MenuIcon name={node.icon} />
+					<span>{node.name}</span>
+				</DropdownMenuTrigger>
+				<DropdownMenuContent side="right" align="start" className="w-60">
+					<DropdownMenuGroup>
+						<DropdownMenuLabel>{node.name}</DropdownMenuLabel>
+						{listLinks([node]).map(({ node: link }) => (
+							<DropdownMenuItem
+								key={link.id}
+								render={
+									<MenuLink
+										url={link.url!}
+										aria-current={link.url === activeUrl ? "page" : undefined}
+									/>
+								}
+							>
+								<MenuIcon name={link.icon} />
+								{link.name}
+							</DropdownMenuItem>
+						))}
+					</DropdownMenuGroup>
+				</DropdownMenuContent>
+			</DropdownMenu>
+		</SidebarMenuItem>
 	);
 }
