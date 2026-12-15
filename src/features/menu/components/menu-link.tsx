@@ -11,12 +11,17 @@ export function MenuLink({
 	url,
 	onClick,
 	onMouseEnter,
+	children,
 	...props
 }: { url: string } & ComponentProps<"a">) {
 	const router = useRouter();
 
 	if (isExternalUrl(url)) {
-		return <a href={url} onClick={onClick} {...props} />;
+		return (
+			<a href={url} onClick={onClick} {...props}>
+				{children}
+			</a>
+		);
 	}
 
 	return (
@@ -40,6 +45,8 @@ export function MenuLink({
 				event.preventDefault();
 				void router.navigate({ href: url });
 			}}
-		/>
+		>
+			{children}
+		</a>
 	);
 }
