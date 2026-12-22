@@ -1,5 +1,3 @@
-<p align="center"><img src="assets/banner.png" alt="Smart WebTool: customers, broadband and settings in one place" width="100%"></p>
-
 # signin-app
 
 Email/password sign-in built with TanStack Start, running on Bun, styled with Tailwind v4 and shadcn/ui.
@@ -21,15 +19,15 @@ The app uses Bun-only APIs (`bun:sqlite`, `Bun.password`), so always run it with
 
 ## Layout
 
-| Path | Purpose |
-| --- | --- |
-| `src/server/session.ts` | iron-session cookie config |
-| `src/server/db.ts` | SQLite users table and queries |
-| `src/server/auth.ts` | Server functions: sign up, sign in, sign out, current user, session details |
-| `src/routes/__root.tsx` | Loads the current user into router context on every navigation |
-| `src/routes/sign-in.tsx`, `sign-up.tsx` | Auth forms; redirect away if already signed in |
-| `src/routes/_authed.tsx` | Guard + layout for protected pages; redirects to `/sign-in?redirect=…` |
-| `src/routes/_authed/dashboard.tsx` | Example protected page |
+| Path                                    | Purpose                                                                     |
+| --------------------------------------- | --------------------------------------------------------------------------- |
+| `src/server/session.ts`                 | iron-session cookie config                                                  |
+| `src/server/db.ts`                      | SQLite users table and queries                                              |
+| `src/server/auth.ts`                    | Server functions: sign up, sign in, sign out, current user, session details |
+| `src/routes/__root.tsx`                 | Loads the current user into router context on every navigation              |
+| `src/routes/sign-in.tsx`, `sign-up.tsx` | Auth forms; redirect away if already signed in                              |
+| `src/routes/_authed.tsx`                | Guard + layout for protected pages; redirects to `/sign-in?redirect=…`      |
+| `src/routes/_authed/dashboard.tsx`      | Example protected page                                                      |
 
 Route guards only control which screens people see. Each server function that returns private data checks the session itself (see `getSessionDetailsFn`).
 
