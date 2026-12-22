@@ -1,4 +1,4 @@
-# signin-app
+# smart-app-web
 
 Email/password sign-in built with TanStack Start, running on Bun, styled with Tailwind v4 and shadcn/ui.
 

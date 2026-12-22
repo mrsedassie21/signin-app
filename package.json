@@ -1,5 +1,5 @@
 {
-	"name": "signin-app",
+	"name": "smart-app-web",
 	"private": true,
 	"type": "module",
 	"imports": {

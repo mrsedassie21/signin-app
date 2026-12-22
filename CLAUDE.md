@@ -1,4 +1,4 @@
-# signin-app
+# smart-app-web
 
 TanStack Start app with email and password sign-in. It runs on Bun only, because the server uses `bun:sqlite` and `Bun.password`.
 
@@ -67,7 +67,7 @@ Build every form with TanStack Form and the shadcn `Field` components. There is 
 - Do not pass an async function straight to `onClick` or `onSubmit`. Call it as `() => void run()`.
 - Do not call anything marked deprecated. Use what its note points to.
 - Leave an optional field out instead of setting it to `undefined`. A type that must accept both is written `field?: T | undefined`.
-- Components in `src/components/ui/` are shadcn on Base UI. Add new ones with `bunx --bun shadcn@latest add <name>`. The new files are linted like the rest, so run `bunx eslint --fix` on them after adding, then fix what is left by hand.
+- Components in `src/components/ui/` are shadcn on Base UI. Add new ones with `bunx --bun shadcn@latest add <name>`. The new files are linted like the rest, so run `bun run format` and `bunx eslint --fix` on them after adding, then fix what is left by hand.
 - Never change the `shadcn/*` rules or their `overrides` block in `.oxlintrc.json`, and never switch one off with an `oxlint-disable` comment. When one fails, fix the code:
   - To change how a component looks, add a variant or size in its file in `src/components/ui/`. Do not restyle it with `className` from outside. Layout classes such as `w-full` and `mt-4` are fine.
   - Use theme colours and the normal Tailwind scale, not raw colours or one-off values like `p-[13px]`.
