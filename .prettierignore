@@ -1,2 +1,6 @@
 bun.lock
 src/routeTree.gen.ts
+dist
+release
+data
+.tanstack
