@@ -1,7 +1,7 @@
-import { createFileRoute, redirect } from '@tanstack/react-router'
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-export const Route = createFileRoute('/')({
-  beforeLoad: ({ context }) => {
-    throw redirect({ to: context.user ? '/dashboard' : '/sign-in' })
-  },
-})
+export const Route = createFileRoute("/")({
+	beforeLoad: ({ context }) => {
+		throw redirect({ to: context.user ? "/dashboard" : "/sign-in" });
+	},
+});
