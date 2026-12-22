@@ -2,7 +2,7 @@
 
 version: 2
 
-project_name: signin-app
+project_name: smart-app-web
 
 # Vite already builds into dist, so GoReleaser gets its own folder.
 dist: release
@@ -16,10 +16,10 @@ before:
     - bun run build
 
 builds:
-  - id: signin-app
+  - id: smart-app-web
     builder: bun
     main: standalone/main.ts
-    binary: signin-app
+    binary: smart-app-web
     flags:
       - --compile
       - --asset=dist/client

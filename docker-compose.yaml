@@ -2,7 +2,7 @@ services:
   # ──── Dev ──────────────────────────────────
   dev:
     profiles: ["dev"]
-    container_name: signin-app-dev
+    container_name: smart-app-web-dev
     build:
       context: .
       target: development
@@ -18,7 +18,7 @@ services:
   # ──── Prod ──────────────────────────────────
   prod:
     profiles: ["prod"]
-    container_name: signin-app
+    container_name: smart-app-web
     build:
       context: .
       target: production

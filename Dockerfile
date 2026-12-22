@@ -45,7 +45,7 @@ FROM base AS builder
 COPY . .
 
 RUN bun run build \
-    && bun build --compile --asset=dist/client --outfile /out/signin-app standalone/main.ts
+    && bun build --compile --asset=dist/client --outfile /out/smart-app-web standalone/main.ts
 
 # ──── Runtime ──────────────────────────────────
 # No RUN step here, so GoReleaser can build this stage for arm64 on an x64
@@ -65,12 +65,12 @@ WORKDIR /app
 VOLUME /app/data
 EXPOSE 3000
 
-CMD ["signin-app"]
+CMD ["smart-app-web"]
 
 # ──── Prod ──────────────────────────────────
 FROM runtime AS production
 
-COPY --from=builder /out/signin-app /usr/local/bin/signin-app
+COPY --from=builder /out/smart-app-web /usr/local/bin/smart-app-web
 
 # ──── Release ──────────────────────────────────
 # GoReleaser builds this stage from the executables it already compiled.
@@ -78,4 +78,4 @@ FROM runtime AS release
 
 ARG TARGETPLATFORM
 
-COPY $TARGETPLATFORM/signin-app /usr/local/bin/signin-app
+COPY $TARGETPLATFORM/smart-app-web /usr/local/bin/smart-app-web
